@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Bakat & Minat: Persiapan SMA/SMK</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 24px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-6 px-4 sm:px-8 bg-slate-50">
+
+    <div id="app-container" class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl overflow-hidden fade-in border border-slate-200">
+        
+        <!-- Header Section -->
+        <header class="bg-gradient-to-r from-indigo-700 to-blue-600 text-white p-8 text-center relative overflow-hidden">
+            <div class="flex justify-center items-center space-x-6 mb-6 relative z-10">
+                <!-- Memanggil Logo Persis Seperti Nama File -->
+                <div class="w-24 h-24 bg-white rounded-2xl shadow-lg flex items-center justify-center p-2">
+                    <img src="logo sma bisa.jpg" alt="Logo SMA" class="max-w-full max-h-full object-contain" onerror="this.onerror=null; this.outerHTML='<div class=\'text-red-500 font-bold text-xl\'>SMA</div>'">
+                </div>
+                <div class="text-3xl font-black italic text-blue-200">VS</div>
+                <div class="w-24 h-24 bg-white rounded-2xl shadow-lg flex items-center justify-center p-2">
+                    <img src="logo smk bisa 1.jpg" alt="Logo SMK" class="max-w-full max-h-full object-contain" onerror="this.onerror=null; this.outerHTML='<div class=\'text-blue-500 font-bold text-xl\'>SMK</div>'">
+                </div>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Penelusuran Bakat & Minat</h1>
+            <p class="text-indigo-100 text-sm md:text-lg font-light">Tentukan Masa Depanmu: Jalur Akademik (SMA) atau Jalur Vokasi (SMK)?</p>
+        </header>
+
+        <!-- Section 1: Dashboard (Intro) -->
+        <div id="intro-screen" class="p-6 md:p-10 fade-in">
+            <div class="max-w-3xl mx-auto text-center mb-10">
+                <h2 class="text-2xl font-bold text-slate-800 mb-4">Selamat Datang di Portal Eksplorasi Diri</h2>
+                <p class="text-slate-600 leading-relaxed text-sm md:text-base">
+                    Aplikasi ini dirancang khusus untuk siswa SMP kelas 9 guna memetakan potensi diri. Melalui 20 pertanyaan psikologi pendidikan, kami akan menganalisis apakah gaya belajar dan cita-cita Anda lebih condong ke arah teori (SMA) atau praktik terapan (SMK).
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-12">
+                <!-- Info SMA -->
+                <div class="bg-indigo-50 p-6 rounded-2xl border border-indigo-100 relative overflow-hidden group hover:shadow-md transition-shadow">
+                    <div class="absolute -right-6 -top-6 opacity-5 group-hover:opacity-10 transition-opacity">
+                        <img src="logo sma bisa.jpg" class="w-32 h-32" alt="">
+                    </div>
+                    <div class="relative z-10">
+                        <h3 class="text-xl font-bold text-indigo-800 mb-3 flex items-center">
+                            <span class="w-8 h-8 rounded-full bg-indigo-200 text-indigo-700 flex items-center justify-center mr-3 text-sm">🏫</span>
+                            Mengapa Masuk SMA?
+                        </h3>
+                        <p class="text-sm text-indigo-700 mb-4 font-medium">Fokus pada konsep keilmuan, analisis mendalam, dan persiapan komprehensif menuju Perguruan Tinggi.</p>
+                        <ul class="text-sm text-left space-y-2 text-indigo-900/80">
+                            <li class="flex items-start"><span class="mr-2 text-indigo-500">✔</span> Mempelajari ilmu pengetahuan secara luas & teori.</li>
+                            <li class="flex items-start"><span class="mr-2 text-indigo-500">✔</span> Mengasah kemampuan berpikir kritis dan riset.</li>
+                            <li class="flex items-start"><span class="mr-2 text-indigo-500">✔</span> Pilihan jurusan universitas (S1) yang jauh lebih terbuka.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Info SMK -->
+                <div class="bg-teal-50 p-6 rounded-2xl border border-teal-100 relative overflow-hidden group hover:shadow-md transition-shadow">
+                    <div class="absolute -right-6 -top-6 opacity-5 group-hover:opacity-10 transition-opacity">
+                        <img src="logo smk bisa 1.jpg" class="w-32 h-32" alt="">
+                    </div>
+                    <div class="relative z-10">
+                        <h3 class="text-xl font-bold text-teal-800 mb-3 flex items-center">
+                            <span class="w-8 h-8 rounded-full bg-teal-200 text-teal-700 flex items-center justify-center mr-3 text-sm">⚙️</span>
+                            Mengapa Masuk SMK?
+                        </h3>
+                        <p class="text-sm text-teal-700 mb-4 font-medium">Fokus pada keterampilan kerja nyata, praktik lapangan, dan kemandirian finansial lebih awal.</p>
+                        <ul class="text-sm text-left space-y-2 text-teal-900/80">
+                            <li class="flex items-start"><span class="mr-2 text-teal-500">✔</span> Belajar langsung dengan praktik di Lab atau Bengkel.</li>
+                            <li class="flex items-start"><span class="mr-2 text-teal-500">✔</span> Mendapatkan sertifikasi keahlian yang diakui industri.</li>
+                            <li class="flex items-start"><span class="mr-2 text-teal-500">✔</span> Lulusan Siap Kerja, Berwirausaha, atau lanjut kuliah vokasi.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button onclick="startAssessment()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-10 rounded-full transition-all transform hover:scale-105 shadow-lg hover:shadow-indigo-500/50 flex items-center mx-auto space-x-3">
+                    <span>Mulai Penelusuran (20 Pertanyaan)</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7-7 7M5 5l7 7-7 7"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Section 2: Questions Section -->
+        <div id="question-screen" class="p-6 md:p-12 hidden">
+            <div class="flex justify-between items-center mb-8">
+                <span id="question-progress" class="text-sm font-bold text-indigo-600 uppercase tracking-widest bg-indigo-50 px-4 py-1 rounded-full border border-indigo-100">Pertanyaan 1/20</span>
+                <div class="flex-1 mx-4 bg-slate-200 rounded-full h-2.5">
+                    <div id="progress-bar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-500 shadow-sm" style="width: 5%"></div>
+                </div>
+            </div>
+
+            <h3 id="question-text" class="text-xl md:text-2xl font-bold text-slate-800 mb-8 min-h-[80px] leading-snug">
+                <!-- Question Text Injected Here -->
+            </h3>
+
+            <div id="options-container" class="space-y-4 mb-12">
+                <!-- Options Injected Here -->
+            </div>
+
+            <div class="flex justify-between items-center pt-6 border-t border-slate-100">
+                <button id="prev-btn" onclick="prevQuestion()" class="px-5 py-2 text-slate-500 font-semibold hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition disabled:opacity-30 disabled:hover:bg-transparent">
+                    ← Sebelumnya
+                </button>
+                <div class="flex space-x-4">
+                    <button id="next-btn" onclick="nextQuestion()" class="px-8 py-3 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 transition disabled:bg-slate-300 disabled:cursor-not-allowed shadow-md">
+                        Selanjutnya →
+                    </button>
+                    <!-- Tombol Hasil (Animasi Pulse agar menarik perhatian) -->
+                    <button id="submit-btn" onclick="showResults()" class="px-8 py-3 bg-emerald-500 text-white rounded-xl font-bold hover:bg-emerald-600 transition hidden shadow-lg shadow-emerald-500/30 animate-pulse">
+                        Lihat Hasil Analisis ✨
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Result Section -->
+        <div id="result-screen" class="p-6 md:p-12 hidden text-center fade-in">
+            <div class="inline-flex items-center justify-center space-x-4 p-4 bg-slate-50 border border-slate-200 rounded-full mb-6">
+                <img src="logo sma bisa.jpg" alt="Logo SMA" class="h-10 object-contain" onerror="this.style.display='none'">
+                <span class="text-slate-300 font-bold">×</span>
+                <img src="logo smk bisa 1.jpg" alt="Logo SMK" class="h-10 object-contain" onerror="this.style.display='none'">
+            </div>
+            
+            <h2 class="text-3xl font-black text-slate-800 mb-2">Hasil Analisis Potensi</h2>
+            <p class="text-slate-500 mb-8 max-w-lg mx-auto">Berdasarkan kalkulasi dari 20 pertanyaan gaya belajar, minat, dan cita-cita, berikut adalah profil pendidikan yang paling ideal untuk Anda:</p>
+
+            <div class="bg-white rounded-3xl p-6 md:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 text-left mb-10 relative overflow-hidden">
+                <div id="main-recommendation" class="text-3xl md:text-4xl font-black mb-8 text-center">
+                    <!-- Recommendation Title -->
+                </div>
+
+                <!-- Progress Bar Hasil -->
+                <div class="mb-12 bg-slate-50 p-6 rounded-2xl">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 text-center">Komposisi Minat & Gaya Belajar</h4>
+                    <div class="chart-container bg-slate-200 rounded-full overflow-hidden flex shadow-inner">
+                        <div id="bar-sma" class="bg-indigo-500 h-full transition-all duration-1000 flex items-center justify-center text-white text-xs font-bold" style="width: 50%"></div>
+                        <div id="bar-smk" class="bg-teal-500 h-full transition-all duration-1000 flex items-center justify-center text-white text-xs font-bold" style="width: 50%"></div>
+                    </div>
+                    <div class="flex justify-between mt-4 text-sm font-bold px-2">
+                        <span class="text-indigo-600 flex flex-col"><span class="text-lg">SMA</span> <span id="val-sma" class="text-slate-500 font-normal">50% Akademis</span></span>
+                        <span class="text-teal-600 flex flex-col text-right"><span class="text-lg">SMK</span> <span id="val-smk" class="text-slate-500 font-normal">50% Praktis</span></span>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div>
+                        <h4 class="font-bold text-slate-800 mb-3 flex items-center text-lg">
+                            <span class="w-2 h-6 bg-blue-500 rounded-full mr-3"></span> Analisis Profesional
+                        </h4>
+                        <p id="analysis-text" class="text-slate-600 text-sm leading-relaxed text-justify">
+                            <!-- Analysis Body -->
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 mb-3 flex items-center text-lg">
+                            <span class="w-2 h-6 bg-amber-500 rounded-full mr-3"></span> Saran Kelompok Jurusan
+                        </h4>
+                        <p class="text-xs text-slate-500 mb-4">Mengingat profil jawaban Anda, bidang berikut sangat patut dipertimbangkan:</p>
+                        <ul id="field-suggestions" class="space-y-3">
+                            <!-- Suggestions List -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="resetAssessment()" class="px-8 py-3 border-2 border-slate-200 text-slate-500 font-bold rounded-xl hover:bg-slate-50 hover:text-slate-700 transition-all">
+                ↺ Ulangi Tes dari Awal
+            </button>
+        </div>
+
+    </div>
+
+    <footer class="mt-8 text-slate-400 text-xs text-center pb-8">
+        &copy; 2024 Aplikasi Penelusuran Bakat & Minat Siswa SMP.<br>
+        <span class="italic text-slate-500">Hasil ini bersifat rekomendasi. Keputusan akhir selalu diskusikan dengan Orang Tua dan Guru Bimbingan Konseling (BK) di sekolah Anda.</span>
+    </footer>
+
+    <script>
+        // 20 Pertanyaan Psikologi Pendidikan Lengkap
+        const questions = [
+            { text: "Saat menghadapi masalah, saya lebih suka membaca buku atau artikel teori untuk mencari tahu konsep penyelesaiannya.", type: "SMA", category: "Analitis", score: 2 },
+            { text: "Saya lebih suka langsung membongkar, mencoba, dan memperbaiki sesuatu dengan alat yang ada secara otodidak.", type: "SMK", category: "Teknik/Praktik", score: 2 },
+            { text: "Saya merasa sangat puas jika berhasil memecahkan rumus matematika atau fisika yang rumit.", type: "SMA", category: "Sains", score: 2 },
+            { text: "Saya merasa sangat bangga jika berhasil membuat produk nyata (makanan, kerajinan, atau program aplikasi).", type: "SMK", category: "Karya/Produksi", score: 2 },
+            { text: "Saya memiliki impian kuat untuk melanjutkan pendidikan hingga jenjang Sarjana (S1), S2, atau bahkan S3.", type: "SMA", category: "Akademik", score: 2 },
+            { text: "Saya ingin segera memiliki keahlian spesifik agar bisa mandiri finansial dan bekerja setelah lulus sekolah menengah.", type: "SMK", category: "Vokasi/Karier", score: 2 },
+            { text: "Saya bisa fokus belajar dalam waktu yang lama di dalam kelas sambil mendengarkan dan mencatat penjelasan guru.", type: "SMA", category: "Teori", score: 2 },
+            { text: "Saya cepat bosan jika hanya duduk di kelas, saya lebih suka belajar praktik di Laboratorium, Bengkel, atau di luar ruangan.", type: "SMK", category: "Praktik Langsung", score: 2 },
+            { text: "Saya sangat tertarik mendalami sejarah, sosiologi, psikologi, dan mengamati fenomena interaksi masyarakat.", type: "SMA", category: "Sosial Budaya", score: 2 },
+            { text: "Saya sering berpikir tentang bagaimana cara mengelola sebuah bisnis, berjualan barang, atau memasarkan produk.", type: "SMK", category: "Bisnis", score: 2 },
+            { text: "Saya menikmati proses melakukan riset literatur, mengumpulkan data, dan menulis makalah ilmiah yang panjang.", type: "SMA", category: "Riset Literasi", score: 2 },
+            { text: "Saya suka merancang desain grafis, menggambar digital, mengedit video, atau hal-hal industri kreatif lainnya.", type: "SMK", category: "Industri Kreatif", score: 2 },
+            { text: "Saat membeli alat elektronik baru, kebiasaan saya adalah membaca buku manualnya terlebih dahulu dengan teliti.", type: "SMA", category: "Sistematis", score: 1 },
+            { text: "Saat membeli alat elektronik baru, kebiasaan saya adalah langsung menghidupkannya dan menekan-nekan fiturnya (eksperimen).", type: "SMK", category: "Eksperimental", score: 1 },
+            { text: "Di waktu luang ekstrakurikuler, saya lebih tertarik ikut Kelompok Ilmiah Remaja (KIR), Debat, atau Jurnalistik.", type: "SMA", category: "Ekskul Akademis", score: 2 },
+            { text: "Di waktu luang ekstrakurikuler, saya lebih tertarik ikut klub Robotika, Tata Boga, Multimedia, atau Otomotif.", type: "SMK", category: "Ekskul Terapan", score: 2 },
+            { text: "Bagi saya, mengetahui 'MENGAPA' sebuah mesin bisa bekerja (teori fisika/kimianya) jauh lebih penting.", type: "SMA", category: "Konseptual", score: 2 },
+            { text: "Bagi saya, mengetahui 'BAGAIMANA' cara mengoperasikan mesin tersebut dengan ahli jauh lebih penting.", type: "SMK", category: "Operasional", score: 2 },
+            { text: "Cita-cita lingkungan kerja saya adalah di kantor yang formal, ruang riset, atau institusi yang menganalisis data besar.", type: "SMA", category: "Kantoran/Peneliti", score: 2 },
+            { text: "Cita-cita lingkungan kerja saya adalah di industri modern, studio kreatif, lapangan konstruksi, atau restoran besar.", type: "SMK", category: "Industri/Studio", score: 2 }
+        ];
+
+        let currentIdx = 0;
+        let answers = new Array(questions.length).fill(null);
+
+        const screenIntro = document.getElementById('intro-screen');
+        const screenQuiz = document.getElementById('question-screen');
+        const screenResult = document.getElementById('result-screen');
+
+        function startAssessment() {
+            screenIntro.classList.add('hidden');
+            screenQuiz.classList.remove('hidden');
+            render();
+        }
+
+        function render() {
+            const q = questions[currentIdx];
+            
+            // Animasi transisi teks
+            const qText = document.getElementById('question-text');
+            qText.style.opacity = '0';
+            setTimeout(() => {
+                qText.textContent = q.text;
+                qText.style.opacity = '1';
+                qText.style.transition = 'opacity 0.3s';
+            }, 100);
+
+            document.getElementById('question-progress').textContent = `Pertanyaan ${currentIdx + 1}/${questions.length}`;
+            
+            const progress = ((currentIdx + 1) / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            const options = [
+                { label: "Sangat Setuju / Sangat Sesuai", multiplier: 1, icon: "👍" },
+                { label: "Ragu-ragu / Kadang-kadang", multiplier: 0.5, icon: "🤔" },
+                { label: "Tidak Setuju / Tidak Sesuai", multiplier: 0, icon: "👎" }
+            ];
+
+            options.forEach((opt, idx) => {
+                const isSelected = answers[currentIdx] === idx;
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-5 rounded-2xl border-2 transition-all flex items-center group ${
+                    isSelected ? 'border-indigo-600 bg-indigo-50 text-indigo-900 shadow-md transform scale-[1.01]' : 'border-slate-200 hover:border-indigo-300 hover:bg-slate-50 text-slate-700'
+                }`;
+                btn.onclick = () => select(idx);
+                btn.innerHTML = `
+                    <div class="w-8 h-8 rounded-full border-2 mr-4 flex items-center justify-center transition-colors ${isSelected ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300 group-hover:border-indigo-300'}">
+                        ${isSelected ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>' : ''}
+                    </div>
+                    <span class="font-semibold text-base md:text-lg flex-1">${opt.label}</span>
+                    <span class="text-2xl opacity-70">${opt.icon}</span>
+                `;
+                container.appendChild(btn);
+            });
+
+            document.getElementById('prev-btn').disabled = currentIdx === 0;
+            const isLast = currentIdx === questions.length - 1;
+            
+            // Toggle next and submit buttons
+            document.getElementById('next-btn').classList.toggle('hidden', isLast);
+            document.getElementById('submit-btn').classList.toggle('hidden', !isLast);
+            
+            const isAnswered = answers[currentIdx] !== null;
+            document.getElementById('next-btn').disabled = !isAnswered;
+            document.getElementById('submit-btn').disabled = !isAnswered;
+        }
+
+        function select(idx) {
+            answers[currentIdx] = idx;
+            render();
+            // Optional: Auto-next setelah delay singkat (jika bukan pertanyaan terakhir)
+            if (currentIdx < questions.length - 1) {
+                setTimeout(nextQuestion, 400); 
+            }
+        }
+
+        function nextQuestion() {
+            if(currentIdx < questions.length - 1 && answers[currentIdx] !== null) {
+                currentIdx++;
+                render();
+            }
+        }
+
+        function prevQuestion() {
+            if(currentIdx > 0) {
+                currentIdx--;
+                render();
+            }
+        }
+
+        function showResults() {
+            let scoreSMA = 0;
+            let scoreSMK = 0;
+            let categorySMA = [];
+            let categorySMK = [];
+
+            answers.forEach((ansIdx, qIdx) => {
+                const q = questions[qIdx];
+                const multipliers = [1, 0.5, 0];
+                const pts = q.score * multipliers[ansIdx];
+                
+                if(q.type === 'SMA') {
+                    scoreSMA += pts;
+                    if(ansIdx === 0) categorySMA.push(q.category); // Jika Sangat Setuju
+                } else {
+                    scoreSMK += pts;
+                    if(ansIdx === 0) categorySMK.push(q.category); // Jika Sangat Setuju
+                }
+            });
+
+            const total = scoreSMA + scoreSMK;
+            // Handle edge case jika user memilih 'Tidak Setuju' untuk semua (Total = 0)
+            const perSMA = total === 0 ? 50 : Math.round((scoreSMA / total) * 100);
+            const perSMK = 100 - perSMA;
+
+            screenQuiz.classList.add('hidden');
+            screenResult.classList.remove('hidden');
+
+            document.getElementById('bar-sma').style.width = `${perSMA}%`;
+            document.getElementById('bar-smk').style.width = `${perSMK}%`;
+            
+            // Animasi angka
+            document.getElementById('val-sma').textContent = `${perSMA}% Teoritis`;
+            document.getElementById('val-smk').textContent = `${perSMK}% Praktis`;
+
+            const title = document.getElementById('main-recommendation');
+            const analysis = document.getElementById('analysis-text');
+            const suggestions = document.getElementById('field-suggestions');
+            suggestions.innerHTML = '';
+
+            // LOGIKA REKOMENDASI (Threshold 55%)
+            if(perSMA >= 55) {
+                title.innerHTML = "🏆 Rekomendasi Utama: <br><span class='text-indigo-600'>Jalur Akademik (SMA)</span>";
+                title.className = "text-3xl md:text-4xl font-black mb-8 text-center text-slate-800";
+                
+                analysis.innerHTML = `Luar biasa! Profil jawaban Anda menunjukkan <b>kecenderungan akademis sebesar ${perSMA}%</b>. Anda memiliki rasa ingin tahu yang tinggi terhadap teori, konsep dasar, dan logika ilmu pengetahuan.<br><br>Anda cenderung lebih menikmati belajar di lingkungan kelas yang terstruktur dan suka menelaah masalah secara mendalam (analitis). Melanjutkan ke SMA adalah pilihan yang tepat karena akan memberikan Anda fondasi keilmuan (Sains/Sosial) yang kuat sebagai bekal terbaik untuk masuk ke berbagai program studi di Perguruan Tinggi nanti.`;
+                
+                const jurusan = [
+                    { nama: "MIPA (Matematika & Ilmu Pengetahuan Alam)", desc: "Jika Anda unggul dan menyukai hitungan, fisika, kimia, biologi." },
+                    { nama: "IPS (Ilmu Pengetahuan Sosial)", desc: "Jika Anda suka sosiologi, sejarah, geografi, dan ilmu ekonomi." },
+                    { nama: "Bahasa dan Budaya", desc: "Jika ketertarikan Anda tinggi pada literasi dan bahasa asing." }
+                ];
+
+                jurusan.forEach(j => {
+                    suggestions.innerHTML += `
+                        <li class="bg-indigo-50 border border-indigo-100 p-3 rounded-xl">
+                            <h5 class="font-bold text-indigo-700 text-sm">${j.nama}</h5>
+                            <p class="text-xs text-indigo-900/70 mt-1">${j.desc}</p>
+                        </li>`;
+                });
+            } 
+            else if(perSMK >= 55) {
+                title.innerHTML = "🏆 Rekomendasi Utama: <br><span class='text-teal-600'>Jalur Vokasi (SMK)</span>";
+                title.className = "text-3xl md:text-4xl font-black mb-8 text-center text-slate-800";
+                
+                analysis.innerHTML = `Hebat! Profil jawaban Anda menunjukkan <b>kecenderungan praktikal sebesar ${perSMK}%</b>. Anda adalah tipe pembelajar <em>"Learning by Doing"</em> (belajar melalui praktik langsung).<br><br>Anda memiliki bakat teknis, visual, atau kinestetik yang sangat menonjol dan tidak suka terlalu lama belajar hanya dari teori buku. Di SMK, bakat Anda akan diasah secara spesifik di bengkel, lab, atau studio. Jalur ini akan mencetak Anda menjadi tenaga profesional yang siap bekerja di industri, menjadi wirausaha muda, atau lanjut ke politeknik.`;
+                
+                const jurusan = [
+                    { nama: "Teknik Komputer & Jaringan / Rekayasa Perangkat Lunak", desc: "Cocok untuk yang minat pada coding, jaringan, dan teknologi digital." },
+                    { nama: "Bisnis, Manajemen & Akuntansi", desc: "Untuk yang suka pembukuan, strategi penjualan, dan administrasi." },
+                    { nama: "Seni & Industri Kreatif (Desain, Animasi, Broadcasting)", desc: "Jika Anda memiliki jiwa seni, hobi mengedit video, atau mendesain." },
+                    { nama: "Teknologi Rekayasa (Otomotif, Mesin, Elektro)", desc: "Bagi yang gemar membongkar mesin dan merakit perangkat kelistrikan." }
+                ];
+
+                jurusan.forEach(j => {
+                    suggestions.innerHTML += `
+                        <li class="bg-teal-50 border border-teal-100 p-3 rounded-xl">
+                            <h5 class="font-bold text-teal-700 text-sm">${j.nama}</h5>
+                            <p class="text-xs text-teal-900/70 mt-1">${j.desc}</p>
+                        </li>`;
+                });
+            } 
+            else {
+                // JIKA HASIL SEIMBANG (50-54%)
+                title.innerHTML = "⚖️ Rekomendasi Utama: <br><span class='text-blue-600'>Multitalenta (SMA atau SMK)</span>";
+                title.className = "text-3xl md:text-4xl font-black mb-8 text-center text-slate-800";
+                
+                analysis.innerHTML = `Menarik sekali! Hasil Anda menunjukkan keseimbangan yang nyaris sempurna antara kemampuan teoretis (${perSMA}%) dan kemampuan praktis (${perSMK}%). Anda adalah individu yang sangat fleksibel.<br><br>Anda mampu memahami teori dengan baik (gaya SMA), namun juga cekatan saat harus mempraktikkannya (gaya SMK). Karena Anda bisa beradaptasi di kedua jalur, keputusan akhir sebaiknya diambil dengan melihat <b>Cita-Cita Profesi Masa Depan Anda</b>. Jika ingin jadi Dokter/Peneliti murni, pilihlah SMA. Jika ingin jadi Teknisi Ahli/Programmer Profesional lebih cepat, pilihlah SMK.`;
+                
+                const langkah = [
+                    { nama: "Konsultasi Mendalam dengan Guru BK", desc: "Tunjukkan hasil tes ini ke Guru Bimbingan Konseling Anda untuk arahan selanjutnya." },
+                    { nama: "Cari Tahu Akreditasi Sekolah Tujuan", desc: "Tinjau fasilitas laboratorium di SMA dan bengkel kerja di SMK incaran Anda." },
+                    { nama: "Diskusikan Faktor Finansial Keluarga", desc: "Pertimbangkan durasi pendidikan dan kesiapan biaya untuk kuliah setelah lulus." }
+                ];
+
+                langkah.forEach(l => {
+                    suggestions.innerHTML += `
+                        <li class="bg-blue-50 border border-blue-100 p-3 rounded-xl">
+                            <h5 class="font-bold text-blue-700 text-sm">${l.nama}</h5>
+                            <p class="text-xs text-blue-900/70 mt-1">${l.desc}</p>
+                        </li>`;
+                });
+            }
+        }
+
+        function resetAssessment() {
+            currentIdx = 0;
+            answers = new Array(questions.length).fill(null);
+            screenResult.classList.add('hidden');
+            screenIntro.classList.remove('hidden');
+            // Scroll ke atas halaman
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
