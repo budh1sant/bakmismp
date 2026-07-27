@@ -527,9 +527,9 @@
                 analysisText.innerHTML = analisis;
 
                 if(categoryTally["Sains"] > categoryTally["Sosial"]) {
-                    recommendation.innerText = "Rekomendasi Jurusan: SMA Jurusan IPA (Ilmu Pengetahuan Alam) atau Peminatan MIPA. Cocok bagi kamu yang kuat di logika pasti, hitungan, dan sains.";
+                    recommendation.innerHTML = "Rekomendasi Penjurusan SMA:<br><ul class='list-disc list-inside mt-2'><li><b>MIPA (Matematika dan Ilmu Pengetahuan Alam):</b> Cocok bagi kamu yang kuat di logika pasti, hitungan, dan sains murni.</li></ul>";
                 } else {
-                    recommendation.innerText = "Rekomendasi Jurusan: SMA Jurusan IPS (Ilmu Pengetahuan Sosial) atau Bahasa. Cocok bagi kamu yang suka interaksi sosial, sejarah, analisis fenomena masyarakat, dan komunikasi.";
+                    recommendation.innerHTML = "Rekomendasi Penjurusan SMA:<br><ul class='list-disc list-inside mt-2'><li><b>IPS (Ilmu Pengetahuan Sosial) atau Bahasa:</b> Cocok bagi kamu yang suka interaksi sosial, sejarah, analisis fenomena masyarakat, komunikasi dan sastra.</li></ul>";
                 }
 
             } else if (pctSMK > pctSMA + 10) {
@@ -541,9 +541,11 @@
                 analysisText.innerHTML = analisis;
 
                 if(categoryTally["Teknik"] > categoryTally["Bisnis"]) {
-                    recommendation.innerText = "Rekomendasi Jurusan: Bidang Keahlian Teknologi & Rekayasa, TIK (Komputer Jaringan, Rekayasa Perangkat Lunak), Otomotif, atau Multimedia.";
+                    recommendation.innerHTML = "Rekomendasi Bidang Keahlian SMK di Indonesia:<br><ul class='list-disc list-inside mt-2'><li><b>Teknologi Informasi:</b> Rekayasa Perangkat Lunak (RPL), Teknik Komputer & Jaringan (TKJ), Multimedia/Desain Komunikasi Visual (DKV).</li><li><b>Teknologi dan Rekayasa:</b> Teknik Otomotif (TKR/TSM), Teknik Pemesinan, Teknik Kelistrikan, Teknik Konstruksi (Bangunan).</li></ul>";
+                } else if(categoryTally["Bisnis"] > categoryTally["Praktik"]) {
+                    recommendation.innerHTML = "Rekomendasi Bidang Keahlian SMK di Indonesia:<br><ul class='list-disc list-inside mt-2'><li><b>Bisnis dan Manajemen:</b> Akuntansi dan Keuangan Lembaga (AKL), Otomatisasi Tata Kelola Perkantoran (OTKP), Bisnis Daring dan Pemasaran (BDP).</li></ul>";
                 } else {
-                    recommendation.innerText = "Rekomendasi Jurusan: Bidang Keahlian Bisnis & Manajemen (Akuntansi, Pemasaran), Pariwisata, Tata Boga, atau Seni Kreatif.";
+                    recommendation.innerHTML = "Rekomendasi Bidang Keahlian SMK di Indonesia:<br><ul class='list-disc list-inside mt-2'><li><b>Pariwisata & Industri Kreatif:</b> Tata Boga (Kuliner), Tata Busana, Perhotelan, Tata Kecantikan.</li><li><b>Agribisnis & Agroteknologi:</b> Agribisnis Tanaman, Peternakan, Pertanian.</li></ul>";
                 }
 
             } else {
