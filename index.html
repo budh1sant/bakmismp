@@ -22,7 +22,7 @@
                 color: black !important;
             }
             .no-print {
-                display: none !important; /* Sembunyikan tombol saat dicetak */
+                display: none !important;
             }
             .print-shadow-none {
                 box-shadow: none !important;
@@ -34,7 +34,6 @@
                 padding: 0 !important;
                 margin: 0 !important;
             }
-            /* Memaksa browser mencetak warna latar (background color) */
             * {
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
@@ -44,7 +43,7 @@
 </head>
 <body class="min-h-screen flex flex-col text-gray-800">
 
-    <!-- HEADER (Tampil di layar, Sembunyi saat cetak kecuali di halaman hasil) -->
+    <!-- HEADER -->
     <header class="bg-white shadow-md py-4 no-print" id="main-header">
         <div class="max-w-4xl mx-auto px-4 flex justify-between items-center">
             <img src="logo sma bisa.jpg" alt="Logo SMA" class="h-12 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -78,8 +77,8 @@
                     </div>
                     <ul class="list-disc list-inside text-gray-700 space-y-2 text-sm">
                         <li>Kamu suka menganalisis, membaca, dan mendalami teori ilmu pengetahuan.</li>
-                        <li>Kamu memiliki target kuat untuk melanjutkan pendidikan ke jenjang Universitas/Perguruan Tinggi.</li>
-                        <li>Suka dengan mata pelajaran seperti Matematika murni, Biologi, Sejarah, atau Ekonomi.</li>
+                        <li>Kamu memiliki target kuat untuk melanjutkan pendidikan ke jenjang Universitas.</li>
+                        <li>Suka dengan mata pelajaran seperti Matematika murni, Biologi, Sejarah.</li>
                         <li>Siap dengan proses belajar yang lebih banyak di dalam kelas.</li>
                     </ul>
                 </div>
@@ -92,10 +91,10 @@
                         <h3 class="text-xl font-bold text-blue-700">Pilih SMK Jika...</h3>
                     </div>
                     <ul class="list-disc list-inside text-gray-700 space-y-2 text-sm">
-                        <li>Kamu lebih suka praktik langsung, merakit, atau membuat sebuah karya/produk nyata.</li>
-                        <li>Ingin cepat memiliki keahlian spesifik agar siap bekerja setelah lulus sekolah.</li>
-                        <li>Lebih mudah belajar dengan cara 'melakukan' (learning by doing) daripada menghafal teori.</li>
-                        <li>Tertarik pada bidang spesifik seperti IT, Otomotif, Tata Boga, atau Multimedia.</li>
+                        <li>Kamu lebih suka praktik langsung, merakit, atau membuat karya nyata.</li>
+                        <li>Ingin cepat memiliki keahlian spesifik agar siap bekerja setelah lulus.</li>
+                        <li>Lebih mudah belajar dengan cara 'melakukan' daripada menghafal teori.</li>
+                        <li>Tertarik pada bidang spesifik seperti IT, Otomotif, Tata Boga, dll.</li>
                     </ul>
                 </div>
             </div>
@@ -147,13 +146,9 @@
                 </div>
             </div>
 
-            <h3 id="question-text" class="text-xl md:text-2xl font-semibold text-gray-800 mb-8 min-h-[4rem]">
-                <!-- Teks pertanyaan akan dimuat di sini -->
-            </h3>
+            <h3 id="question-text" class="text-xl md:text-2xl font-semibold text-gray-800 mb-8 min-h-[4rem]"></h3>
 
-            <div id="options-container" class="space-y-3">
-                <!-- Tombol pilihan akan dimuat di sini -->
-            </div>
+            <div id="options-container" class="space-y-3"></div>
 
             <div class="mt-8 flex justify-between">
                 <button id="btn-prev" onclick="prevQuestion()" class="text-indigo-600 font-semibold hover:text-indigo-800 hidden disabled:opacity-50">
@@ -202,7 +197,7 @@
             <div class="text-center mb-8">
                 <p class="text-gray-500 mb-2">Berdasarkan jawaban yang diberikan, kamu lebih direkomendasikan untuk masuk:</p>
                 <div id="final-decision" class="text-4xl md:text-5xl font-extrabold py-4 px-8 rounded-xl inline-block shadow-sm">
-                    <!-- Keputusan SMA/SMK dimuat di sini -->
+                    <!-- Keputusan SMA/SMK -->
                 </div>
             </div>
 
@@ -221,16 +216,12 @@
 
             <div class="space-y-4">
                 <h3 class="text-xl font-bold text-gray-800 border-b pb-2">Analisis Profesional:</h3>
-                <p id="analysis-text" class="text-gray-700 leading-relaxed text-justify">
-                    <!-- Teks analisis dimuat di sini -->
-                </p>
+                <p id="analysis-text" class="text-gray-700 leading-relaxed text-justify"></p>
             </div>
 
             <div class="mt-6 bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded-r-lg print:border-gray-400 print:bg-gray-50">
-                <h4 class="font-bold text-indigo-800 mb-1">Rekomendasi Penjurusan:</h4>
-                <p id="major-recommendation" class="text-indigo-900 font-medium">
-                    <!-- Rekomendasi jurusan -->
-                </p>
+                <h4 class="font-bold text-indigo-800 mb-1">Rekomendasi Penjurusan & Prospek Kampus:</h4>
+                <p id="major-recommendation" class="text-indigo-900 font-medium"></p>
             </div>
 
             <div class="mt-10 text-center flex flex-col md:flex-row justify-center items-center gap-4 no-print">
@@ -245,7 +236,7 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="bg-gray-800 text-gray-400 py-6 mt-auto">
+    <footer class="bg-gray-800 text-gray-400 py-6 mt-auto no-print">
         <div class="container mx-auto px-4 text-center">
             <p class="text-sm">Aplikasi Asesmen Peminatan Siswa.</p>
             <p class="text-xs mt-2 text-gray-500">Dibuat oleh <span class="font-bold text-white">@budhisant</span> &copy; 2026</p>
@@ -470,7 +461,7 @@
             answers[currentQuestion] = index;
             renderQuestion(); 
 
-            // Auto-next setelah delay singkat (opsional, untuk user experience yang lebih mulus)
+            // Auto-next
             setTimeout(() => {
                 if(currentQuestion < questions.length - 1) {
                     currentQuestion++;
@@ -505,7 +496,7 @@
         function showResult() {
             calculateScores();
             
-            document.getElementById('main-header').classList.add('hidden'); // Sembunyikan header utama
+            document.getElementById('main-header').classList.add('hidden'); 
             document.getElementById('assessment').classList.add('hidden');
             document.getElementById('result').classList.remove('hidden');
 
@@ -529,7 +520,110 @@
             const analysisText = document.getElementById('analysis-text');
             const recommendation = document.getElementById('major-recommendation');
 
-            // Logika Analisis
+            // LOGIKA DETEKSI KOTA & KAMPUS
+            const city = userData.kota.toLowerCase();
+            let region = "default";
+            
+            if(city.includes("surabaya") || city.includes("sidoarjo") || city.includes("gresik")) region = "surabaya";
+            else if(city.includes("malang") || city.includes("batu")) region = "malang";
+            else if(city.includes("jakarta") || city.includes("depok") || city.includes("tangerang") || city.includes("bekasi") || city.includes("bogor")) region = "jakarta";
+            else if(city.includes("bandung") || city.includes("cimahi")) region = "bandung";
+            else if(city.includes("yogyakarta") || city.includes("jogja") || city.includes("sleman") || city.includes("bantul")) region = "yogyakarta";
+            else if(city.includes("semarang") || city.includes("kendal")) region = "semarang";
+            else if(city.includes("medan") || city.includes("binjai")) region = "medan";
+            else if(city.includes("makassar") || city.includes("gowa")) region = "makassar";
+            else if(city.includes("bali") || city.includes("denpasar")) region = "bali";
+            else if(city.includes("padang")) region = "padang";
+            else if(city.includes("palembang")) region = "palembang";
+
+            const dbKampus = {
+                "surabaya": {
+                    sains: "Institut Teknologi Sepuluh Nopember (ITS), Universitas Airlangga (UNAIR), atau UPN Veteran Jatim",
+                    sosial: "Universitas Airlangga (UNAIR), Universitas Negeri Surabaya (UNESA), atau UIN Sunan Ampel",
+                    teknik: "Politeknik Elektronika Negeri Surabaya (PENS) atau Vokasi ITS",
+                    bisnis: "Fakultas Vokasi UNAIR atau Polinema PSDKU",
+                    pariwisata: "Vokasi UNESA atau Akademi Pariwisata Majapahit"
+                },
+                "malang": {
+                    sains: "Universitas Brawijaya (UB) atau Universitas Negeri Malang (UM)",
+                    sosial: "Universitas Brawijaya (UB), Universitas Negeri Malang (UM), atau UIN Malang",
+                    teknik: "Politeknik Negeri Malang (Polinema)",
+                    bisnis: "Polinema (Tata Niaga) atau Vokasi Universitas Brawijaya",
+                    pariwisata: "Vokasi Universitas Brawijaya atau Universitas Negeri Malang"
+                },
+                "jakarta": {
+                    sains: "Universitas Indonesia (UI) atau UIN Syarif Hidayatullah",
+                    sosial: "Universitas Indonesia (UI), Universitas Negeri Jakarta (UNJ), atau UPN Veteran Jakarta",
+                    teknik: "Politeknik Negeri Jakarta (PNJ) atau Politeknik Astra",
+                    bisnis: "Program Vokasi Universitas Indonesia (UI) atau PNJ",
+                    pariwisata: "Politeknik Sahid atau Sekolah Tinggi Pariwisata Trisakti"
+                },
+                "bandung": {
+                    sains: "Institut Teknologi Bandung (ITB), Universitas Padjadjaran (UNPAD), atau UPI",
+                    sosial: "Universitas Padjadjaran (UNPAD), Universitas Pendidikan Indonesia (UPI), atau UIN Bandung",
+                    teknik: "Politeknik Negeri Bandung (Polban) atau Politeknik Manufaktur (Polman)",
+                    bisnis: "Polban (Jurusan Tata Niaga) atau Vokasi Unpad",
+                    pariwisata: "Politeknik Pariwisata (Poltekpar) NHI Bandung"
+                },
+                "yogyakarta": {
+                    sains: "Universitas Gadjah Mada (UGM), Universitas Negeri Yogyakarta (UNY), atau UPN Veteran",
+                    sosial: "Universitas Gadjah Mada (UGM), Universitas Negeri Yogyakarta (UNY), atau UIN Sunan Kalijaga",
+                    teknik: "Sekolah Vokasi UGM atau Politeknik ATK Yogyakarta",
+                    bisnis: "Sekolah Vokasi UGM atau Vokasi UNY",
+                    pariwisata: "Politeknik Pariwisata (Poltekpar) AMPTA Yogyakarta"
+                },
+                "semarang": {
+                    sains: "Universitas Diponegoro (UNDIP) atau Universitas Negeri Semarang (UNNES)",
+                    sosial: "Universitas Diponegoro (UNDIP), Universitas Negeri Semarang (UNNES), atau UIN Walisongo",
+                    teknik: "Politeknik Negeri Semarang (Polines) atau Vokasi Undip",
+                    bisnis: "Politeknik Negeri Semarang (Polines) atau Vokasi Undip",
+                    pariwisata: "Politeknik Bumi Akpelni atau Vokasi Pariwisata Semarang"
+                },
+                "medan": {
+                    sains: "Universitas Sumatera Utara (USU) atau Universitas Negeri Medan (UNIMED)",
+                    sosial: "Universitas Sumatera Utara (USU), Universitas Negeri Medan (UNIMED), atau UIN Sumatera Utara",
+                    teknik: "Politeknik Negeri Medan (Polmed)",
+                    bisnis: "Politeknik Negeri Medan (Polmed) atau Vokasi USU",
+                    pariwisata: "Politeknik Pariwisata (Poltekpar) Medan"
+                },
+                "makassar": {
+                    sains: "Universitas Hasanuddin (UNHAS) atau Universitas Negeri Makassar (UNM)",
+                    sosial: "Universitas Hasanuddin (UNHAS), Universitas Negeri Makassar (UNM), atau UIN Alauddin",
+                    teknik: "Politeknik Negeri Ujung Pandang (PNUP)",
+                    bisnis: "Politeknik Negeri Ujung Pandang (PNUP)",
+                    pariwisata: "Politeknik Pariwisata (Poltekpar) Makassar"
+                },
+                "bali": {
+                    sains: "Universitas Udayana (UNUD) atau Universitas Pendidikan Ganesha (UNDIKSHA)",
+                    sosial: "Universitas Udayana (UNUD) atau Universitas Pendidikan Ganesha (UNDIKSHA)",
+                    teknik: "Politeknik Negeri Bali (PNB)",
+                    bisnis: "Politeknik Negeri Bali (PNB)",
+                    pariwisata: "Politeknik Pariwisata (Poltekpar) Bali"
+                },
+                "padang": {
+                    sains: "Universitas Andalas (UNAND) atau Universitas Negeri Padang (UNP)",
+                    sosial: "Universitas Andalas (UNAND), Universitas Negeri Padang (UNP), atau UIN Imam Bonjol",
+                    teknik: "Politeknik Negeri Padang (PNP)",
+                    bisnis: "Politeknik Negeri Padang (PNP)",
+                    pariwisata: "Universitas Negeri Padang (Vokasi Perhotelan)"
+                },
+                "palembang": {
+                    sains: "Universitas Sriwijaya (UNSRI)",
+                    sosial: "Universitas Sriwijaya (UNSRI) atau UIN Raden Fatah",
+                    teknik: "Politeknik Negeri Sriwijaya (Polsri)",
+                    bisnis: "Politeknik Negeri Sriwijaya (Polsri)",
+                    pariwisata: "Politeknik Pariwisata (Poltekpar) Palembang"
+                },
+                "default": {
+                    sains: "Universitas Negeri (PTN) terdekat di provinsimu",
+                    sosial: "Universitas Negeri (PTN) terdekat di provinsimu",
+                    teknik: "Politeknik Negeri terdekat di provinsimu atau Program Vokasi (D3/D4) Universitas Negeri setempat",
+                    bisnis: "Politeknik Negeri (Jurusan Tata Niaga) atau Program Vokasi (D3/D4) Universitas setempat",
+                    pariwisata: "Politeknik Pariwisata (Poltekpar) atau Akademi Pariwisata terdekat di provinsimu"
+                }
+            };
+
+            // Logika Keputusan Akhir
             if(pctSMA > pctSMK + 10) {
                 // Dominan SMA
                 decisionBox.innerHTML = '<span class="text-red-600">SEKOLAH MENENGAH ATAS (SMA)</span>';
@@ -538,10 +632,13 @@
                 let analisis = `Halo <b>${userData.nama}</b>, hasil analisis dari 20 kriteria menunjukkan bahwa kamu memiliki kecenderungan gaya belajar konseptual dan akademis. Kamu lebih nyaman mempelajari dasar teori, menganalisis masalah, dan memiliki ketahanan yang baik untuk belajar di ruang kelas konvensional. Pendekatan belajar ini sangat selaras dengan kurikulum SMA yang didesain untuk mempersiapkan siswanya melanjutkan pendidikan ke jenjang Universitas.`;
                 analysisText.innerHTML = analisis;
 
+                const recSains = dbKampus[region].sains;
+                const recSosial = dbKampus[region].sosial;
+
                 if(categoryTally["Sains"] > categoryTally["Sosial"]) {
-                    recommendation.innerHTML = "Rekomendasi Penjurusan SMA:<br><ul class='list-disc list-inside mt-2'><li><b>MIPA (Matematika dan Ilmu Pengetahuan Alam):</b> Cocok bagi kamu yang kuat di logika pasti, hitungan, dan sains murni.</li></ul>";
+                    recommendation.innerHTML = `Rekomendasi Pilihan di SMA:<br><ul class='list-disc list-inside mt-2'><li><b>Jurusan IPA (Ilmu Pengetahuan Alam):</b> Sangat cocok bagi kamu yang kuat di logika pasti, hitungan, biologi, fisika, dan kimia.</li><li class='mt-3 text-indigo-700'><b>🎓 Target Kampus PTN di sekitar ${userData.kota}:</b> Persiapkan dirimu sejak awal untuk berjuang masuk ke <b>${recSains}</b> (Bisa mengambil Program Studi Kedokteran, Teknik, Farmasi, atau MIPA).</li></ul>`;
                 } else {
-                    recommendation.innerHTML = "Rekomendasi Penjurusan SMA:<br><ul class='list-disc list-inside mt-2'><li><b>IPS (Ilmu Pengetahuan Sosial) atau Bahasa:</b> Cocok bagi kamu yang suka interaksi sosial, sejarah, analisis fenomena masyarakat, komunikasi dan sastra.</li></ul>";
+                    recommendation.innerHTML = `Rekomendasi Pilihan di SMA:<br><ul class='list-disc list-inside mt-2'><li><b>Jurusan IPS (Ilmu Pengetahuan Sosial) / Bahasa:</b> Sangat cocok bagi kamu yang suka interaksi sosial, sejarah, ekonomi, analisis fenomena masyarakat, dan komunikasi.</li><li class='mt-3 text-indigo-700'><b>🎓 Target Kampus PTN di sekitar ${userData.kota}:</b> Persiapkan dirimu sejak awal untuk berjuang masuk ke <b>${recSosial}</b> (Bisa mengambil Program Studi Hukum, Manajemen, Ilmu Komunikasi, atau Psikologi).</li></ul>`;
                 }
 
             } else if (pctSMK > pctSMA + 10) {
@@ -551,85 +648,6 @@
                 
                 let analisis = `Halo <b>${userData.nama}</b>, hasil analisis yang komprehensif menunjukkan bahwa kamu memiliki gaya belajar kinestetik/praktikal yang kuat. Kamu belajar lebih optimal melalui praktik langsung ("learning by doing") dan lebih menyukai hasil yang berwujud karya nyata daripada sekadar teori. Pola pikir ini sangat selaras dengan pendidikan Vokasi (SMK) yang akan membekalimu dengan keterampilan khusus (hard skill) agar siap terjun ke dunia kerja atau berwirausaha.`;
                 analysisText.innerHTML = analisis;
-
-                // LOGIKA DETEKSI KOTA & KAMPUS VOKASI
-                const city = userData.kota.toLowerCase();
-                let region = "default";
-                
-                if(city.includes("surabaya") || city.includes("sidoarjo") || city.includes("gresik")) region = "surabaya";
-                else if(city.includes("malang") || city.includes("batu")) region = "malang";
-                else if(city.includes("jakarta") || city.includes("depok") || city.includes("tangerang") || city.includes("bekasi") || city.includes("bogor")) region = "jakarta";
-                else if(city.includes("bandung") || city.includes("cimahi")) region = "bandung";
-                else if(city.includes("yogyakarta") || city.includes("jogja") || city.includes("sleman") || city.includes("bantul")) region = "yogyakarta";
-                else if(city.includes("semarang") || city.includes("kendal")) region = "semarang";
-                else if(city.includes("medan") || city.includes("binjai")) region = "medan";
-                else if(city.includes("makassar") || city.includes("gowa")) region = "makassar";
-                else if(city.includes("bali") || city.includes("denpasar")) region = "bali";
-                else if(city.includes("padang")) region = "padang";
-                else if(city.includes("palembang")) region = "palembang";
-
-                const dbKampus = {
-                    "surabaya": {
-                        teknik: "Politeknik Elektronika Negeri Surabaya (PENS) atau Vokasi ITS",
-                        bisnis: "Fakultas Vokasi UNAIR atau Polinema PSDKU",
-                        pariwisata: "Vokasi UNESA atau Akademi Pariwisata Majapahit"
-                    },
-                    "malang": {
-                        teknik: "Politeknik Negeri Malang (Polinema)",
-                        bisnis: "Polinema (Tata Niaga) atau Vokasi Universitas Brawijaya",
-                        pariwisata: "Vokasi Universitas Brawijaya atau Universitas Negeri Malang"
-                    },
-                    "jakarta": {
-                        teknik: "Politeknik Negeri Jakarta (PNJ) atau Politeknik Astra",
-                        bisnis: "Program Vokasi Universitas Indonesia (UI) atau PNJ",
-                        pariwisata: "Politeknik Sahid atau Sekolah Tinggi Pariwisata Trisakti"
-                    },
-                    "bandung": {
-                        teknik: "Politeknik Negeri Bandung (Polban) atau Politeknik Manufaktur (Polman)",
-                        bisnis: "Polban (Jurusan Tata Niaga) atau Vokasi Unpad",
-                        pariwisata: "Politeknik Pariwisata (Poltekpar) NHI Bandung"
-                    },
-                    "yogyakarta": {
-                        teknik: "Sekolah Vokasi UGM atau Politeknik ATK Yogyakarta",
-                        bisnis: "Sekolah Vokasi UGM atau Vokasi UNY",
-                        pariwisata: "Politeknik Pariwisata (Poltekpar) AMPTA Yogyakarta"
-                    },
-                    "semarang": {
-                        teknik: "Politeknik Negeri Semarang (Polines) atau Vokasi Undip",
-                        bisnis: "Politeknik Negeri Semarang (Polines) atau Vokasi Undip",
-                        pariwisata: "Politeknik Bumi Akpelni atau Vokasi Pariwisata Semarang"
-                    },
-                    "medan": {
-                        teknik: "Politeknik Negeri Medan (Polmed)",
-                        bisnis: "Politeknik Negeri Medan (Polmed) atau Vokasi USU",
-                        pariwisata: "Politeknik Pariwisata (Poltekpar) Medan"
-                    },
-                    "makassar": {
-                        teknik: "Politeknik Negeri Ujung Pandang (PNUP)",
-                        bisnis: "Politeknik Negeri Ujung Pandang (PNUP)",
-                        pariwisata: "Politeknik Pariwisata (Poltekpar) Makassar"
-                    },
-                    "bali": {
-                        teknik: "Politeknik Negeri Bali (PNB)",
-                        bisnis: "Politeknik Negeri Bali (PNB)",
-                        pariwisata: "Politeknik Pariwisata (Poltekpar) Bali"
-                    },
-                    "padang": {
-                        teknik: "Politeknik Negeri Padang (PNP)",
-                        bisnis: "Politeknik Negeri Padang (PNP)",
-                        pariwisata: "Universitas Negeri Padang (Vokasi Perhotelan)"
-                    },
-                    "palembang": {
-                        teknik: "Politeknik Negeri Sriwijaya (Polsri)",
-                        bisnis: "Politeknik Negeri Sriwijaya (Polsri)",
-                        pariwisata: "Politeknik Pariwisata (Poltekpar) Palembang"
-                    },
-                    "default": {
-                        teknik: "Politeknik Negeri terdekat di provinsimu atau Program Vokasi (D3/D4) Universitas Negeri setempat",
-                        bisnis: "Politeknik Negeri (Jurusan Tata Niaga) atau Program Vokasi (D3/D4) Universitas setempat",
-                        pariwisata: "Politeknik Pariwisata (Poltekpar) atau Akademi Pariwisata terdekat di provinsimu"
-                    }
-                };
                 
                 const recTeknik = dbKampus[region].teknik;
                 const recBisnis = dbKampus[region].bisnis;
@@ -652,7 +670,6 @@
                 recommendation.innerText = "Saran Tambahan: Silakan diskusikan hasil ini dengan Orang Tua atau Guru Bimbingan Konseling (BK) di sekolahmu untuk mendapatkan pencerahan berdasarkan prospek karier di masa depan.";
             }
             
-            // Scroll otomatis ke atas
             window.scrollTo(0,0);
         }
     </script>
