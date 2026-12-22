@@ -1,677 +1,728 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aplikasi Penjurusan SMA vs SMK</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f3f4f6;
-        }
-        .progress-bar-fill {
-            transition: width 0.5s ease-in-out;
-        }
-        
-        /* PENGATURAN KHUSUS UNTUK CETAK (PRINT) */
-        @media print {
-            body {
-                background-color: white !important;
-                color: black !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-            .print-shadow-none {
-                box-shadow: none !important;
-                border: 1px solid #e5e7eb !important;
-            }
-            .print-full-width {
-                max-width: 100% !important;
-                width: 100% !important;
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-            * {
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Asesmen peminatan untuk siswa SMP: kenali kecenderungan SMA atau SMK, profil minat RIASEC, dan rekomendasi jurusan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='32' height='64' fill='%23c62828'/%3E%3Crect x='32' width='32' height='64' fill='%231565c0'/%3E%3C/svg%3E">
+<title>Pilih SMA atau SMK — Asesmen Peminatan Siswa SMP</title>
+<style>
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --surface2:#f6f8fb; --ink:#16233a; --muted:#5a6a82;
+  --line:#dbe2ee; --sma:#c62828; --sma-soft:#fdecec; --smk:#1565c0; --smk-soft:#e8f1fc;
+  --accent:#f59e0b; --ok:#1e7d46; --ok-soft:#e6f4ec; --shadow:0 10px 30px rgba(22,35,58,.10);
+  --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#0d1420; --surface:#16202f; --surface2:#1b2839; --ink:#e8eef7; --muted:#9db0c7;
+    --line:#2a3a50; --sma:#ef6a6a; --sma-soft:#3a1f24; --smk:#6db3f2; --smk-soft:#1a2c44;
+    --ok:#5fc98d; --ok-soft:#17301f; --shadow:0 10px 30px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{line-height:1.2;margin:0 0 .5rem}
+p{margin:0 0 .8rem}
+button{font:inherit;cursor:pointer;min-height:44px}
+input,select{font:inherit;min-height:44px}
+a{color:var(--smk)}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+.hidden{display:none!important}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:12px;padding:10px 16px;max-width:1020px;margin:0 auto}
+.badge{font-weight:800;color:#fff;border-radius:8px;padding:5px 12px;letter-spacing:.04em;font-size:.9rem}
+.badge.sma{background:var(--sma)} .badge.smk{background:var(--smk)}
+@media (prefers-color-scheme:dark){.badge.sma{background:#a51f1f}.badge.smk{background:#0d4f96}}
+.top-title{flex:1;text-align:center;font-weight:800;font-size:1.05rem}
+.top-title span{color:var(--muted);font-weight:600}
+.top nav{display:flex;gap:4px}
+.top nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 10px;border-radius:8px}
+.top nav a:hover{background:var(--surface2)}
+@media(max-width:640px){.top nav a.hide-m{display:none}.top-title{font-size:.88rem;line-height:1.25}.badge{padding:4px 8px;font-size:.8rem}.top nav a{padding:8px 6px;font-size:.88rem}.top-in{gap:8px;padding:8px 12px}}
+
+/* Hero */
+.hero{margin:26px 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.hero-head{padding:30px 26px 6px;text-align:center}
+.hero-head h1{font-size:clamp(1.7rem,4.5vw,2.5rem)}
+.hero-head p{color:var(--muted);max-width:640px;margin:0 auto 6px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch;margin:18px 22px 4px}
+.vs-card{border-radius:14px;padding:18px}
+.vs-card.sma{background:var(--sma-soft)} .vs-card.smk{background:var(--smk-soft)}
+.vs-card h2{font-size:1.12rem}
+.vs-card.sma h2{color:var(--sma)} .vs-card.smk h2{color:var(--smk)}
+.vs-card ul{margin:0;padding-left:1.15rem}
+.vs-card li{margin:.35rem 0}
+.vs-mid{display:flex;align-items:center;justify-content:center;padding:0 10px}
+.vs-mid span{background:var(--ink);color:var(--bg);font-weight:800;border-radius:50%;width:46px;height:46px;display:flex;align-items:center;justify-content:center}
+@media(max-width:680px){.vs{grid-template-columns:1fr}.vs-mid{padding:8px 0}}
+.hero-cta{text-align:center;padding:20px 22px 28px}
+.btn{display:inline-block;border:0;border-radius:999px;padding:13px 30px;font-weight:800;font-size:1.02rem;text-decoration:none}
+.btn-main{background:linear-gradient(90deg,var(--sma),#7b2d8b 55%,var(--smk));color:#fff;box-shadow:0 8px 20px rgba(90,40,140,.35)}
+.btn-main:hover{filter:brightness(1.08)}
+.btn-ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.btn-smk{background:var(--smk);color:#fff}.btn-sma{background:var(--sma);color:#fff}
+@media (prefers-color-scheme:dark){.btn-smk{background:#0d4f96}.btn-sma{background:#a51f1f}}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.hero-meta span{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.86rem;color:var(--muted);font-weight:600}
+
+/* Sections */
+section.block{margin:22px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+section.block>h2{font-size:1.35rem}
+.sub{color:var(--muted)}
+table.cmp{width:100%;border-collapse:collapse;margin-top:12px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+table.cmp th{background:var(--surface2)}
+table.cmp th.sma{color:var(--sma)} table.cmp th.smk{color:var(--smk)}
+@media(max-width:680px){
+  table.cmp thead{display:none}
+  table.cmp tr{display:block;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+  table.cmp td{display:block;border:0;border-bottom:1px solid var(--line)}
+  table.cmp td:last-child{border-bottom:0}
+  table.cmp td::before{content:attr(data-l);display:block;font-weight:800;font-size:.8rem;letter-spacing:.03em;color:var(--muted)}
+  table.cmp td:first-child{background:var(--surface2);font-weight:700}
+  table.cmp td:first-child::before{content:""}
+}
+.myth{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:680px){.myth{grid-template-columns:1fr}}
+.myth div{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface2)}
+.myth .m{color:var(--sma);font-weight:700}.myth .f{color:var(--ok);font-weight:700}
+.bidang{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bidang span{background:var(--smk-soft);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:.9rem;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+@media(max-width:680px){.steps{grid-template-columns:1fr}}
+.step{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface2)}
+.step b.num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);align-items:center;justify-content:center;margin-bottom:8px}
+
+/* Form */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:680px){.form-grid{grid-template-columns:1fr}}
+label.f{display:block;font-weight:700;font-size:.94rem}
+label.f small{color:var(--muted);font-weight:500}
+label.f input,label.f select{width:100%;margin-top:6px;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink)}
+label.f input:focus,label.f select:focus{outline:2px solid var(--smk);border-color:transparent}
+.err{color:var(--sma);font-weight:700;margin-top:10px}
+.note{font-size:.88rem;color:var(--muted)}
+
+/* Test */
+.test-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.progress{height:12px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:12px 0 4px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sma),#7b2d8b 55%,var(--smk));transition:width .35s ease}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;background:var(--surface2)}
+.q p{font-weight:600;margin:0 0 12px}
+.q p .no{color:var(--muted);font-weight:800;margin-right:6px}
+.likert{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.likert button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:11px;padding:9px 4px;font-size:.8rem;font-weight:700;line-height:1.25}
+.likert button small{display:block;font-size:1.05rem;margin-bottom:2px}
+.likert button:hover{border-color:var(--smk)}
+.likert button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:560px){.likert button{font-size:.68rem;padding:8px 2px}.likert button small{font-size:.95rem}}
+.test-nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
+
+/* Result */
+.result-hero{text-align:center;padding:8px 0 2px}
+.result-hero .verdict{display:inline-block;font-size:clamp(1.5rem,4.5vw,2.2rem);font-weight:900;padding:10px 26px;border-radius:16px;margin:8px 0}
+.verdict.sma{background:var(--sma-soft);color:var(--sma)}
+.verdict.smk{background:var(--smk-soft);color:var(--smk)}
+.verdict.bal{background:var(--ok-soft);color:var(--ok)}
+.meter{margin:18px auto 4px;max-width:680px;text-align:left}
+.meter .row{display:grid;grid-template-columns:118px 1fr 52px;gap:10px;align-items:center;margin:9px 0;font-weight:700}
+.meter .bar{height:18px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;transition:width .8s ease}
+.meter .bar i.sma{background:var(--sma)} .meter .bar i.smk{background:var(--smk)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface2)}
+.card h3{font-size:1.08rem}
+.card.sma{border-top:5px solid var(--sma)} .card.smk{border-top:5px solid var(--smk)}
+.card ul{margin:.4rem 0;padding-left:1.15rem}.card li{margin:.35rem 0}
+.riasec .row{display:grid;grid-template-columns:150px 1fr 46px;gap:10px;align-items:center;margin:8px 0;font-weight:600}
+@media(max-width:560px){.riasec .row{grid-template-columns:104px 1fr 42px;font-size:.9rem}}
+.riasec .bar{height:15px;background:var(--surface);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.riasec .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#e2711d)}
+.code3{display:inline-block;background:var(--ink);color:var(--bg);font-weight:900;letter-spacing:.25em;border-radius:10px;padding:6px 14px 6px 18px;font-size:1.15rem}
+.rec{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-top:10px;background:var(--surface)}
+.rec b.t{font-size:1rem}
+.rec .match{float:right;font-weight:800;color:var(--ok)}
+.rec p{margin:.3rem 0 0;color:var(--muted);font-size:.92rem}
+.check{list-style:none;padding:0;margin:.5rem 0}
+.check li{padding:8px 0 8px 34px;position:relative;border-bottom:1px dashed var(--line)}
+.check li:last-child{border-bottom:0}
+.check li::before{content:"☐";position:absolute;left:4px;font-size:1.15rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.conf{display:inline-block;border-radius:999px;padding:4px 14px;font-weight:800;font-size:.88rem;background:var(--ok-soft);color:var(--ok)}
+.conf.mid{background:#fdf0d5;color:#8a5a00}.conf.low{background:var(--sma-soft);color:var(--sma)}
+@media (prefers-color-scheme:dark){.conf.mid{background:#3a2d10;color:#f2c14e}}
+footer{margin:30px 0 0;background:#16233a;color:#c7d3e6;text-align:center;padding:26px 16px}
+footer b{color:#fff}
+@media print{
+  header.top,.actions,.test-nav,footer .no-print{display:none!important}
+  body{background:#fff} section.block{box-shadow:none}
+}
+</style>
 </head>
-<body class="min-h-screen flex flex-col text-gray-800">
+<body>
 
-    <!-- HEADER -->
-    <header class="bg-white shadow-md py-4 no-print" id="main-header">
-        <div class="max-w-4xl mx-auto px-4 flex justify-between items-center">
-            <img src="logo sma bisa.jpg" alt="Logo SMA" class="h-12 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="hidden bg-red-600 text-white font-bold py-2 px-4 rounded">SMA</div>
-            
-            <h1 class="text-xl md:text-2xl font-bold text-center text-blue-900 flex-1 px-4">
-                Asesmen Peminatan <br class="md:hidden"><span class="text-gray-500">SMA vs SMK</span>
-            </h1>
-            
-            <img src="logo smk bisa 1.jpg" alt="Logo SMK" class="h-12 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="hidden bg-blue-600 text-white font-bold py-2 px-4 rounded">SMK</div>
+<header class="top">
+  <div class="top-in">
+    <span class="badge sma">SMA</span>
+    <div class="top-title">Asesmen Peminatan <span>SMA vs SMK</span></div>
+    <nav>
+      <a class="hide-m" href="#panduan">Panduan</a>
+      <a href="#mulai" data-goto-form>Mulai Tes</a>
+    </nav>
+    <span class="badge smk">SMK</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- BERANDA -->
+  <div id="view-home">
+    <div class="hero">
+      <div class="hero-head">
+        <h1>Bingung lanjut ke SMA atau SMK?</h1>
+        <p>Jawab 36 pernyataan tentang minat dan cara belajarmu. Hasilnya menunjukkan kecenderunganmu, profil minatmu, dan jurusan yang paling cocok — bukan sekadar label SMA atau SMK.</p>
+      </div>
+      <div class="vs">
+        <div class="vs-card sma">
+          <h2>SMA — jalur akademik</h2>
+          <ul>
+            <li>Belajar ilmu secara luas dan mendalam: sains, sosial, bahasa.</li>
+            <li>Memilih mata pelajaran pilihan sesuai minat di kelas XI–XII.</li>
+            <li>Fokus utama menyiapkan kuliah (S1), tapi tetap bisa kerja/wirausaha.</li>
+            <li>Cocok jika kamu ingin menunda spesialisasi dan menjaga pilihan tetap terbuka.</li>
+          </ul>
         </div>
-    </header>
-
-    <main class="flex-grow container mx-auto px-4 py-8 max-w-3xl flex flex-col justify-center print-full-width">
-        
-        <!-- BAGIAN 1: DASHBOARD (PENGENALAN) -->
-        <div id="dashboard" class="bg-white rounded-2xl shadow-xl p-6 md:p-8 space-y-6">
-            <div class="text-center space-y-2">
-                <h2 class="text-3xl font-bold text-gray-800">Bingung Lanjut Kemana?</h2>
-                <p class="text-gray-600">Kenali potensi dirimu sebelum memilih langkah selanjutnya setelah lulus SMP.</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-6 mt-6">
-                <!-- Card SMA -->
-                <div class="border-2 border-red-100 bg-red-50 rounded-xl p-5 relative overflow-hidden">
-                    <img src="logo sma bisa.jpg" alt="Watermark SMA" class="absolute -right-4 -bottom-4 h-32 opacity-10" onerror="this.style.display='none'">
-                    <div class="flex items-center gap-3 mb-3">
-                        <img src="logo sma bisa.jpg" alt="Ikon SMA" class="h-8 object-contain" onerror="this.style.display='none'">
-                        <h3 class="text-xl font-bold text-red-700">Pilih SMA Jika...</h3>
-                    </div>
-                    <ul class="list-disc list-inside text-gray-700 space-y-2 text-sm">
-                        <li>Kamu suka menganalisis, membaca, dan mendalami teori ilmu pengetahuan.</li>
-                        <li>Kamu memiliki target kuat untuk melanjutkan pendidikan ke jenjang Universitas.</li>
-                        <li>Suka dengan mata pelajaran seperti Matematika murni, Biologi, Sejarah.</li>
-                        <li>Siap dengan proses belajar yang lebih banyak di dalam kelas.</li>
-                    </ul>
-                </div>
-
-                <!-- Card SMK -->
-                <div class="border-2 border-blue-100 bg-blue-50 rounded-xl p-5 relative overflow-hidden">
-                    <img src="logo smk bisa 1.jpg" alt="Watermark SMK" class="absolute -right-4 -bottom-4 h-32 opacity-10" onerror="this.style.display='none'">
-                    <div class="flex items-center gap-3 mb-3">
-                        <img src="logo smk bisa 1.jpg" alt="Ikon SMK" class="h-8 object-contain" onerror="this.style.display='none'">
-                        <h3 class="text-xl font-bold text-blue-700">Pilih SMK Jika...</h3>
-                    </div>
-                    <ul class="list-disc list-inside text-gray-700 space-y-2 text-sm">
-                        <li>Kamu lebih suka praktik langsung, merakit, atau membuat karya nyata.</li>
-                        <li>Ingin cepat memiliki keahlian spesifik agar siap bekerja setelah lulus.</li>
-                        <li>Lebih mudah belajar dengan cara 'melakukan' daripada menghafal teori.</li>
-                        <li>Tertarik pada bidang spesifik seperti IT, Otomotif, Tata Boga, dll.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="text-center mt-8 pt-4">
-                <button onclick="showDataForm()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition transform hover:scale-105">
-                    Mulai Tes Sekarang
-                </button>
-            </div>
+        <div class="vs-mid"><span>VS</span></div>
+        <div class="vs-card smk">
+          <h2>SMK — jalur vokasi</h2>
+          <ul>
+            <li>Belajar keterampilan khusus satu bidang keahlian sejak kelas X.</li>
+            <li>Banyak praktik, proyek nyata, dan PKL di dunia industri.</li>
+            <li>Siap kerja atau wirausaha setelah lulus, dan tetap bisa kuliah.</li>
+            <li>Cocok jika kamu sudah punya bidang yang ingin ditekuni sejak sekarang.</li>
+          </ul>
         </div>
-
-        <!-- BAGIAN 2: FORM DATA DIRI -->
-        <div id="data-form" class="bg-white rounded-2xl shadow-xl p-6 md:p-10 hidden">
-            <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">Lengkapi Data Diri</h2>
-            <div class="space-y-4 max-w-md mx-auto">
-                <div>
-                    <label class="block text-gray-700 font-semibold mb-2" for="input-nama">Nama Lengkap Anak</label>
-                    <input type="text" id="input-nama" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-indigo-500" placeholder="Masukkan nama lengkap...">
-                </div>
-                <div>
-                    <label class="block text-gray-700 font-semibold mb-2" for="input-kelas">Kelas</label>
-                    <input type="text" id="input-kelas" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-indigo-500" placeholder="Contoh: IX - A">
-                </div>
-                <div>
-                    <label class="block text-gray-700 font-semibold mb-2" for="input-sekolah">Asal Sekolah</label>
-                    <input type="text" id="input-sekolah" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-indigo-500" placeholder="Contoh: SMPN 1 Maju Bersama">
-                </div>
-                <div>
-                    <label class="block text-gray-700 font-semibold mb-2" for="input-kota">Kota / Kabupaten</label>
-                    <input type="text" id="input-kota" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-indigo-500" placeholder="Contoh: Surabaya, Jakarta, Malang...">
-                </div>
-                <div class="pt-4 text-center">
-                    <button onclick="startQuiz()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg shadow-md transition">
-                        Lanjut ke Pertanyaan
-                    </button>
-                    <p id="form-error" class="text-red-500 text-sm mt-2 hidden">Mohon lengkapi semua data terlebih dahulu!</p>
-                </div>
-            </div>
+      </div>
+      <div class="hero-cta">
+        <button class="btn btn-main" data-goto-form>Mulai Tes Sekarang</button>
+        <div class="hero-meta">
+          <span>36 pernyataan</span><span>± 5–7 menit</span><span>Tanpa jawaban benar/salah</span><span>Hasil bisa diunduh</span>
         </div>
+      </div>
+    </div>
 
-        <!-- BAGIAN 3: KUESIONER (PERTANYAAN) -->
-        <div id="assessment" class="bg-white rounded-2xl shadow-xl p-6 md:p-10 hidden">
-            <div class="mb-6">
-                <div class="flex justify-between text-sm font-medium text-gray-500 mb-2">
-                    <span id="question-indicator">Pertanyaan 1 dari 20</span>
-                </div>
-                <div class="w-full bg-gray-200 rounded-full h-2.5">
-                    <div id="progress-bar" class="bg-indigo-600 h-2.5 rounded-full progress-bar-fill" style="width: 5%"></div>
-                </div>
-            </div>
+    <section class="block">
+      <h2>Cara tes ini bekerja</h2>
+      <p class="sub">Berbeda dari tes pilihan paksa, di sini kamu menilai <b>seberapa sesuai</b> tiap pernyataan dengan dirimu (skala 1–5). Skor SMA dan SMK dihitung terpisah, jadi hasil “seimbang” pun terbaca apa adanya.</p>
+      <div class="steps">
+        <div class="step"><b class="num">1</b><h3>Orientasi belajar &amp; rencana</h3><p>12 pernyataan mengukur kecenderungan akademik vs vokasional: cara belajar, target setelah lulus, dan kesiapan memilih bidang sejak dini.</p></div>
+        <div class="step"><b class="num">2</b><h3>Profil minat RIASEC</h3><p>24 pernyataan memetakan 6 tipe minat Holland: Realistic, Investigative, Artistic, Social, Enterprising, Conventional.</p></div>
+        <div class="step"><b class="num">3</b><h3>Rekomendasi konkret</h3><p>Dari profil minatmu disusun rekomendasi konsentrasi keahlian SMK dan kelompok mata pelajaran pilihan SMA, plus langkah berikutnya.</p></div>
+      </div>
+      <p class="note" style="margin-top:14px">Hasil tes ini adalah bahan pertimbangan, bukan vonis. Keputusan akhir tetap perlu dibicarakan dengan orang tua dan guru BK, serta disesuaikan dengan sekolah dan jurusan yang tersedia di kotamu.</p>
+    </section>
 
-            <h3 id="question-text" class="text-xl md:text-2xl font-semibold text-gray-800 mb-8 min-h-[4rem]"></h3>
+    <section class="block" id="panduan">
+      <h2>Perbandingan SMA dan SMK</h2>
+      <table class="cmp">
+        <thead><tr><th>Aspek</th><th class="sma">SMA</th><th class="smk">SMK</th></tr></thead>
+        <tbody>
+          <tr><td data-l="">Fokus belajar</td><td data-l="SMA">Ilmu pengetahuan umum yang luas dan mendalam</td><td data-l="SMK">Keterampilan satu bidang keahlian secara spesifik</td></tr>
+          <tr><td data-l="">Pilihan jurusan</td><td data-l="SMA">Mata pelajaran pilihan (sains, sosial-humaniora, bahasa) di kelas XI–XII</td><td data-l="SMK">Konsentrasi keahlian dipilih sejak masuk kelas X</td></tr>
+          <tr><td data-l="">Praktik</td><td data-l="SMA">Praktikum laboratorium dan proyek mata pelajaran</td><td data-l="SMK">Praktik bengkel/lab kejuruan, proyek nyata, dan PKL di industri</td></tr>
+          <tr><td data-l="">Setelah lulus</td><td data-l="SMA">Umumnya kuliah S1; bisa juga kerja, wirausaha, atau kursus profesi</td><td data-l="SMK">Siap kerja/wirausaha; bisa juga kuliah D3/D4/S1 lewat SNBP, SNBT, atau mandiri</td></tr>
+          <tr><td data-l="">Kelebihan</td><td data-l="SMA">Pilihan jurusan kuliah sangat luas, fondasi teori kuat</td><td data-l="SMK">Punya skill dan sertifikat kompetensi lebih awal, pengalaman industri</td></tr>
+          <tr><td data-l="">Tantangan</td><td data-l="SMA">Belum punya skill kerja spesifik saat lulus</td><td data-l="SMK">Harus siap berkomitmen pada satu bidang sejak awal</td></tr>
+        </tbody>
+      </table>
 
-            <div id="options-container" class="space-y-3"></div>
+      <div class="myth">
+        <div><p class="m">Mitos: “Anak SMK tidak bisa kuliah.”</p><p class="f">Fakta:</p><p>Lulusan SMK berhak ikut seleksi masuk perguruan tinggi negeri (SNBP dan SNBT) sama seperti lulusan SMA, termasuk ke politeknik dan universitas.</p></div>
+        <div><p class="m">Mitos: “Anak SMA pasti lebih sukses.”</p><p class="f">Fakta:</p><p>Kesuksesan ditentukan kecocokan bidang, ketekunan, dan kompetensi — bukan label sekolahnya. Lulusan SMK yang ahli di bidangnya bisa mandiri lebih awal.</p></div>
+        <div><p class="m">Mitos: “SMK untuk yang tidak pintar.”</p><p class="f">Fakta:</p><p>SMK menuntut kemampuan berbeda: ketelitian praktik, problem solving teknis, dan disiplin kerja. Banyak jurusan SMK sangat selektif dan berbasis teknologi tinggi.</p></div>
+        <div><p class="m">Mitos: “Salah pilih berarti masa depan hancur.”</p><p class="f">Fakta:</p><p>Kedua jalur tetap membuka banyak pintu. Yang penting memilih dengan sadar, lalu menekuninya — dan selalu ada jalan untuk beralih arah di jenjang berikutnya.</p></div>
+      </div>
 
-            <div class="mt-8 flex justify-between">
-                <button id="btn-prev" onclick="prevQuestion()" class="text-indigo-600 font-semibold hover:text-indigo-800 hidden disabled:opacity-50">
-                    &larr; Sebelumnya
-                </button>
-                <button id="btn-result" onclick="showResult()" class="ml-auto bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded-lg hidden animate-pulse">
-                    Lihat Hasil Analisis
-                </button>
-            </div>
-        </div>
+      <h3 style="margin-top:22px">10 bidang keahlian SMK</h3>
+      <p class="sub">Konsentrasi keahlian SMK di Indonesia dikelompokkan dalam bidang-bidang berikut (sesuai spektrum keahlian Kurikulum Merdeka):</p>
+      <div class="bidang">
+        <span>Teknologi Manufaktur &amp; Rekayasa</span><span>Energi &amp; Pertambangan</span>
+        <span>Teknologi Konstruksi &amp; Properti</span><span>Teknologi Informasi</span>
+        <span>Kesehatan &amp; Pekerjaan Sosial</span><span>Agribisnis &amp; Agriteknologi</span>
+        <span>Kemaritiman</span><span>Bisnis &amp; Manajemen</span>
+        <span>Pariwisata</span><span>Seni &amp; Ekonomi Kreatif</span>
+      </div>
+    </section>
+  </div>
 
-        <!-- BAGIAN 4: HASIL ANALISIS -->
-        <div id="result" class="bg-white rounded-2xl shadow-xl p-6 md:p-10 hidden print-shadow-none">
-            
-            <!-- HEADER LAPORAN KHUSUS CETAK -->
-            <div class="text-center mb-8 border-b-2 border-gray-200 pb-6">
-                <div class="flex justify-center items-center gap-4 mb-4">
-                     <img src="logo sma bisa.jpg" alt="Logo SMA" class="h-10 object-contain" onerror="this.style.display='none'">
-                     <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Laporan Hasil Asesmen Peminatan</h2>
-                     <img src="logo smk bisa 1.jpg" alt="Logo SMK" class="h-10 object-contain" onerror="this.style.display='none'">
-                </div>
-                
-                <!-- DATA DIRI SISWA -->
-                <div class="bg-gray-50 rounded-lg p-4 max-w-md mx-auto mt-4 text-left border print:border-gray-300">
-                    <table class="w-full text-gray-700">
-                        <tr>
-                            <td class="font-semibold py-1 w-1/3">Nama</td>
-                            <td class="py-1">: <span id="res-nama" class="font-bold uppercase text-indigo-700"></span></td>
-                        </tr>
-                        <tr>
-                            <td class="font-semibold py-1">Kelas</td>
-                            <td class="py-1">: <span id="res-kelas"></span></td>
-                        </tr>
-                        <tr>
-                            <td class="font-semibold py-1">Asal Sekolah</td>
-                            <td class="py-1">: <span id="res-sekolah"></span></td>
-                        </tr>
-                        <tr>
-                            <td class="font-semibold py-1">Kota/Kabupaten</td>
-                            <td class="py-1">: <span id="res-kota" class="capitalize"></span></td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
+  <!-- DATA SISWA -->
+  <section class="block hidden" id="view-form">
+    <h2>Data diri</h2>
+    <p class="sub">Isi secukupnya untuk laporan hasilmu. Data hanya dipakai di perangkat ini dan tidak dikirim ke mana pun.</p>
+    <div class="form-grid">
+      <label class="f">Nama panggilan *
+        <input id="in-nama" type="text" placeholder="Contoh: Nadia" autocomplete="off" maxlength="40">
+      </label>
+      <label class="f">Kelas sekarang *
+        <select id="in-kelas">
+          <option value="">— pilih kelas —</option>
+          <option>Kelas VII SMP</option><option>Kelas VIII SMP</option><option>Kelas IX SMP</option>
+          <option>Sudah lulus SMP</option>
+        </select>
+      </label>
+      <label class="f">Sekolah asal <small>(boleh kosong)</small>
+        <input id="in-sekolah" type="text" placeholder="Contoh: SMP Negeri 1 Sidoarjo" autocomplete="off" maxlength="60">
+      </label>
+      <label class="f">Kota/kabupaten <small>(boleh kosong)</small>
+        <input id="in-kota" type="text" placeholder="Contoh: Sidoarjo" autocomplete="off" maxlength="40">
+      </label>
+    </div>
+    <p class="err hidden" id="form-err">Nama panggilan dan kelas wajib diisi dulu ya.</p>
+    <div class="test-nav">
+      <button class="btn btn-ghost" id="btn-form-back">← Kembali</button>
+      <button class="btn btn-main" id="btn-start">Mulai Menjawab →</button>
+    </div>
+    <p class="note" style="margin-top:14px">Petunjuk: baca tiap pernyataan, lalu pilih seberapa sesuai dengan dirimu — <b>1</b> sangat tidak sesuai, <b>3</b> ragu-ragu/netral, <b>5</b> sangat sesuai. Jawab jujur sesuai dirimu, bukan jawaban yang menurutmu “paling bagus”.</p>
+  </section>
 
-            <div class="text-center mb-8">
-                <p class="text-gray-500 mb-2">Berdasarkan jawaban yang diberikan, kamu lebih direkomendasikan untuk masuk:</p>
-                <div id="final-decision" class="text-4xl md:text-5xl font-extrabold py-4 px-8 rounded-xl inline-block shadow-sm">
-                    <!-- Keputusan SMA/SMK -->
-                </div>
-            </div>
+  <!-- TES -->
+  <section class="block hidden" id="view-test">
+    <div class="test-head">
+      <h2 style="margin:0">Pernyataan <span id="t-range"></span></h2>
+      <span class="sub" id="t-page"></span>
+    </div>
+    <div class="progress"><i id="t-bar"></i></div>
+    <p class="note" id="t-count"></p>
+    <div id="t-list"></div>
+    <p class="err hidden" id="t-err">Masih ada pernyataan yang belum dijawab di halaman ini.</p>
+    <div class="test-nav">
+      <button class="btn btn-ghost" id="btn-prev">← Sebelumnya</button>
+      <button class="btn btn-main" id="btn-next">Lanjut →</button>
+    </div>
+  </section>
 
-            <!-- Visualisasi Bar Kecenderungan -->
-            <div class="mb-8 bg-gray-50 p-4 rounded-xl print:bg-white print:border print:border-gray-200">
-                <h4 class="text-sm font-semibold text-gray-600 mb-3 text-center">Komposisi Minat & Gaya Belajar</h4>
-                <div class="w-full flex h-6 rounded-full overflow-hidden shadow-inner bg-gray-200">
-                    <div id="bar-sma" class="bg-red-500 h-full text-xs text-white flex items-center justify-center font-bold" style="width: 50%;">SMA</div>
-                    <div id="bar-smk" class="bg-blue-500 h-full text-xs text-white flex items-center justify-center font-bold" style="width: 50%;">SMK</div>
-                </div>
-                <div class="flex justify-between text-sm mt-2 font-medium">
-                    <span id="score-sma" class="text-red-600">SMA: 0%</span>
-                    <span id="score-smk" class="text-blue-600">SMK: 0%</span>
-                </div>
-            </div>
+  <!-- HASIL -->
+  <section class="block hidden" id="view-result"></section>
 
-            <div class="space-y-4">
-                <h3 class="text-xl font-bold text-gray-800 border-b pb-2">Analisis Profesional:</h3>
-                <p id="analysis-text" class="text-gray-700 leading-relaxed text-justify"></p>
-            </div>
+</main>
 
-            <div class="mt-6 bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded-r-lg print:border-gray-400 print:bg-gray-50">
-                <h4 class="font-bold text-indigo-800 mb-1">Rekomendasi Penjurusan & Prospek Kampus:</h4>
-                <p id="major-recommendation" class="text-indigo-900 font-medium"></p>
-            </div>
+<footer>
+  <p>Aplikasi Asesmen Peminatan Siswa SMP — SMA vs SMK</p>
+  <p>Dibuat oleh <b>@budhisant</b> © 2026</p>
+</footer>
 
-            <div class="mt-10 text-center flex flex-col md:flex-row justify-center items-center gap-4 no-print">
-                <button onclick="window.print()" class="bg-gray-800 hover:bg-black text-white font-bold py-3 px-8 rounded-lg shadow transition w-full md:w-auto">
-                    🖨️ Cetak Hasil
-                </button>
-                <button onclick="location.reload()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-8 rounded-lg transition w-full md:w-auto">
-                    Mulai Ulang Tes
-                </button>
-            </div>
-        </div>
-    </main>
+<script>
+"use strict";
+/* ============ DATA PERNYATAAN ============
+   dim: AKA = orientasi akademik (SMA), VOK = orientasi vokasional (SMK),
+        R/I/A/S/E/C = tipe minat RIASEC (Holland) */
+var ITEMS = [
+ {t:"Saya lebih cepat paham jika langsung mencoba dan mempraktikkan.", d:"VOK"},
+ {t:"Saya senang membongkar, memperbaiki, atau merakit alat dan benda.", d:"R"},
+ {t:"Saya senang mempelajari teori dan konsep secara mendalam sebelum mempraktikkannya.", d:"AKA"},
+ {t:"Saya suka mencari tahu bagaimana sesuatu bekerja sampai ke akar penyebabnya.", d:"I"},
+ {t:"Saya ingin punya keterampilan khusus yang siap dipakai bekerja atau wirausaha setelah lulus sekolah menengah.", d:"VOK"},
+ {t:"Saya senang menggambar, mendesain, atau membuat karya visual.", d:"A"},
+ {t:"Saya betah membaca dan menganalisis bacaan yang panjang.", d:"AKA"},
+ {t:"Saya senang membantu teman memahami pelajaran atau menolong orang lain.", d:"S"},
+ {t:"Saya senang menghasilkan karya atau produk nyata yang bisa dilihat dan digunakan orang.", d:"VOK"},
+ {t:"Saya berani memimpin kelompok dan mengatur orang untuk mencapai target.", d:"E"},
+ {t:"Saya ingin punya waktu lebih lama mengenal banyak bidang ilmu sebelum memilih spesialisasi.", d:"AKA"},
+ {t:"Saya suka pekerjaan yang rapi dan teratur, seperti mengelola data, arsip, atau jadwal.", d:"C"},
+ {t:"Saya sudah punya bayangan bidang pekerjaan yang ingin saya tekuni sejak sekarang.", d:"VOK"},
+ {t:"Saya menikmati bekerja dengan mesin, perkakas, atau peralatan teknis.", d:"R"},
+ {t:"Target utama saya setelah lulus sekolah menengah adalah kuliah S1 di bidang akademik.", d:"AKA"},
+ {t:"Saya suka melakukan percobaan dan mengamati hasilnya secara teliti.", d:"I"},
+ {t:"Saya tertarik belajar langsung di tempat kerja atau industri (magang/PKL).", d:"VOK"},
+ {t:"Saya senang bermusik, berakting, menulis cerita, atau membuat konten kreatif.", d:"A"},
+ {t:"Saya menikmati soal-soal yang menuntut penalaran, rumus, dan pembuktian.", d:"AKA"},
+ {t:"Saya mudah bergaul dan senang bekerja sama dalam tim untuk membantu orang.", d:"S"},
+ {t:"Saya lebih suka dinilai dari keterampilan dan hasil karya daripada ujian teori.", d:"VOK"},
+ {t:"Saya tertarik berjualan, mempromosikan sesuatu, atau membangun usaha sendiri.", d:"E"},
+ {t:"Saya lebih suka dinilai dari pemahaman konsep (ujian, esai, presentasi ilmiah) daripada hasil produk.", d:"AKA"},
+ {t:"Saya teliti mengikuti prosedur dan memeriksa detail agar tidak ada kesalahan.", d:"C"},
+ {t:"Saya suka kegiatan yang banyak bergerak dan bekerja di lapangan atau luar ruang.", d:"R"},
+ {t:"Saya senang mengolah angka dan data untuk menemukan pola atau kesimpulan.", d:"I"},
+ {t:"Saya suka mengekspresikan ide dengan cara yang unik dan berbeda dari orang lain.", d:"A"},
+ {t:"Saya tertarik pada pekerjaan yang merawat, membimbing, atau melayani masyarakat.", d:"S"},
+ {t:"Saya senang meyakinkan orang lain dan mengambil keputusan dalam sebuah proyek.", d:"E"},
+ {t:"Saya nyaman menghitung dan mencatat keuangan dengan cermat.", d:"C"},
+ {t:"Saya tertarik membuat atau membangun sesuatu dengan tangan saya sendiri.", d:"R"},
+ {t:"Saya suka memecahkan teka-teki, soal logika, atau masalah yang rumit.", d:"I"},
+ {t:"Saya senang tampil atau berkarya di bidang seni dan hiburan.", d:"A"},
+ {t:"Saya sabar mendengarkan dan memahami perasaan orang lain.", d:"S"},
+ {t:"Saya senang mengelola acara, kegiatan, atau proyek dari awal sampai selesai.", d:"E"},
+ {t:"Saya suka menyusun rencana kerja yang jelas dan mengikutinya langkah demi langkah.", d:"C"}
+];
+/* Pasangan pernyataan berlawanan untuk cek konsistensi (indeks 0-based) */
+var PAIRS = [[0,2],[10,12],[20,22]];
 
-    <!-- FOOTER -->
-    <footer class="bg-gray-800 text-gray-400 py-6 mt-auto no-print">
-        <div class="container mx-auto px-4 text-center">
-            <p class="text-sm">Aplikasi Asesmen Peminatan Siswa.</p>
-            <p class="text-xs mt-2 text-gray-500">Dibuat oleh <span class="font-bold text-white">@budhisant</span> &copy; 2026</p>
-        </div>
-    </footer>
+var RIASEC = {
+ R:{name:"Realistic", desc:"Praktis dan teknis — suka bekerja dengan alat, mesin, dan benda nyata.", color:"#2e7d32"},
+ I:{name:"Investigative", desc:"Analitis dan ingin tahu — suka meneliti, bereksperimen, dan memecahkan masalah.", color:"#1565c0"},
+ A:{name:"Artistic", desc:"Kreatif dan ekspresif — suka seni, desain, dan menciptakan hal baru.", color:"#8e24aa"},
+ S:{name:"Social", desc:"Peduli dan komunikatif — suka membantu, mengajar, dan melayani orang.", color:"#00838f"},
+ E:{name:"Enterprising", desc:"Berani memimpin — suka bisnis, promosi, dan mengelola proyek.", color:"#e2711d"},
+ C:{name:"Conventional", desc:"Rapi dan teliti — suka data, administrasi, dan pekerjaan terstruktur.", color:"#5d4037"}
+};
 
-    <script>
-        // Data Siswa
-        let userData = {
-            nama: "",
-            kelas: "",
-            sekolah: "",
-            kota: ""
-        };
+/* Rekomendasi konsentrasi keahlian SMK: p=tipe utama, s=tipe pendukung */
+var SMK_REC = [
+ {t:"Teknik Mesin / Pemesinan", p:"R", s:"I", d:"Mengoperasikan dan merawat mesin produksi, membaca gambar teknik."},
+ {t:"Teknik Kendaraan Ringan (Otomotif)", p:"R", s:"C", d:"Perawatan dan perbaikan mobil/motor di bengkel dan industri otomotif."},
+ {t:"Teknik Instalasi Tenaga Listrik / Elektronika", p:"R", s:"I", d:"Instalasi listrik, panel kontrol, dan perawatan peralatan elektronik."},
+ {t:"Rekayasa Perangkat Lunak (RPL)", p:"I", s:"C", d:"Membuat aplikasi, website, dan sistem informasi dengan pemrograman."},
+ {t:"Teknik Komputer & Jaringan (TKJ)", p:"I", s:"R", d:"Merakit komputer, membangun dan mengelola jaringan internet."},
+ {t:"Farmasi / Teknologi Laboratorium Medik", p:"I", s:"S", d:"Meracik obat, memeriksa sampel, dan bekerja di laboratorium kesehatan."},
+ {t:"Desain Komunikasi Visual (DKV)", p:"A", s:"E", d:"Desain grafis, ilustrasi, branding, dan konten media sosial."},
+ {t:"Animasi / Produksi Film", p:"A", s:"I", d:"Membuat animasi 2D/3D, video, dan karya audiovisual."},
+ {t:"Tata Busana / Kriya Kreatif", p:"A", s:"R", d:"Merancang dan membuat busana serta produk kriya bernilai jual."},
+ {t:"Asisten Keperawatan / Layanan Kesehatan", p:"S", s:"I", d:"Membantu perawatan pasien di rumah sakit dan fasilitas kesehatan."},
+ {t:"Pekerjaan Sosial / Layanan Masyarakat", p:"S", s:"C", d:"Mendampingi masyarakat dan mengelola program layanan sosial."},
+ {t:"Perhotelan & Pariwisata", p:"S", s:"E", d:"Layanan tamu, tata boga, dan pengelolaan usaha wisata."},
+ {t:"Bisnis Digital & Pemasaran", p:"E", s:"A", d:"Jualan online, pemasaran digital, dan membangun brand usaha."},
+ {t:"Kuliner (Tata Boga)", p:"E", s:"A", d:"Mengolah makanan profesional dan membuka usaha kuliner."},
+ {t:"Akuntansi & Keuangan Lembaga", p:"C", s:"I", d:"Mencatat transaksi, menyusun laporan keuangan, dan perpajakan."},
+ {t:"Manajemen Perkantoran & Layanan Bisnis", p:"C", s:"S", d:"Administrasi kantor, kearsipan digital, dan layanan pelanggan."}
+];
 
-        // Data 20 Pertanyaan
-        const questions = [
-            {
-                text: "Saat diberikan tugas sekolah, kamu lebih suka tugas yang bentuknya seperti apa?",
-                options: [
-                    { text: "Membaca buku, membuat makalah, atau menganalisis suatu kasus.", points: { sma: 2, smk: 0 }, category: "Akademik" },
-                    { text: "Membuat prakarya, merakit barang, atau praktik langsung.", points: { sma: 0, smk: 2 }, category: "Praktik" }
-                ]
-            },
-            {
-                text: "Setelah lulus dari tingkat ini, apa target utamamu?",
-                options: [
-                    { text: "Pasti ingin kuliah dulu untuk mendapat gelar Sarjana.", points: { sma: 2, smk: 0 }, category: "Akademik" },
-                    { text: "Ingin cepat bisa bekerja, atau kuliah tapi di jurusan yang sangat teknis/praktik.", points: { sma: 0, smk: 2 }, category: "Praktik" }
-                ]
-            },
-            {
-                text: "Bagaimana caramu paling mudah dalam mempelajari hal baru?",
-                options: [
-                    { text: "Memahami teori dan konsep dasarnya terlebih dahulu.", points: { sma: 2, smk: 0 }, category: "Sains" },
-                    { text: "Langsung mencoba (trial and error) dan melihat bagaimana benda itu bekerja.", points: { sma: 0, smk: 2 }, category: "Teknik" }
-                ]
-            },
-            {
-                text: "Mana kelompok mata pelajaran yang lebih kamu nikmati?",
-                options: [
-                    { text: "Matematika, IPA (Biologi/Fisika), IPS (Sejarah/Sosiologi).", points: { sma: 2, smk: 0 }, category: "Sains" },
-                    { text: "Prakarya, TIK (Komputer), Olahraga, atau Keterampilan.", points: { sma: 0, smk: 2 }, category: "Teknik" }
-                ]
-            },
-            {
-                text: "Jika ada peralatan elektronik yang rusak di rumah, apa respon pertamamu?",
-                options: [
-                    { text: "Mencari tahu penyebabnya di internet atau bertanya pada yang ahli.", points: { sma: 1, smk: 0 }, category: "Akademik" },
-                    { text: "Membongkarnya sendiri dan mencoba memperbaikinya.", points: { sma: 0, smk: 2 }, category: "Teknik" }
-                ]
-            },
-            {
-                text: "Kamu lebih merasa bangga ketika...",
-                options: [
-                    { text: "Mendapat nilai ulangan teori yang sempurna (100).", points: { sma: 2, smk: 0 }, category: "Akademik" },
-                    { text: "Berhasil membuat sebuah produk atau karya yang bisa digunakan.", points: { sma: 0, smk: 2 }, category: "Praktik" }
-                ]
-            },
-            {
-                text: "Saat menghadapi masalah matematika atau logika, bagaimana perasaanmu?",
-                options: [
-                    { text: "Merasa tertantang untuk menemukan rumus dan jawaban pastinya.", points: { sma: 2, smk: 0 }, category: "Sains" },
-                    { text: "Kurang suka jika terlalu banyak rumus, lebih suka menghitung hal yang nyata (seperti uang/bahan).", points: { sma: 0, smk: 2 }, category: "Bisnis" }
-                ]
-            },
-            {
-                text: "Dalam kegiatan kelompok ekstrakurikuler, peran apa yang sering kamu ambil?",
-                options: [
-                    { text: "Konseptor, pembuat rencana, atau pengatur strategi.", points: { sma: 2, smk: 0 }, category: "Sosial" },
-                    { text: "Eksekutor, bagian perlengkapan, atau yang mengerjakan hal teknis di lapangan.", points: { sma: 0, smk: 2 }, category: "Praktik" }
-                ]
-            },
-            {
-                text: "Apakah kamu menyukai rutinitas belajar di dalam ruang kelas (duduk, mendengar guru, mencatat)?",
-                options: [
-                    { text: "Ya, saya bisa fokus dengan cara seperti itu.", points: { sma: 2, smk: 0 }, category: "Akademik" },
-                    { text: "Tidak terlalu, saya lebih suka belajar di bengkel, lab komputer, atau ruang terbuka.", points: { sma: 0, smk: 2 }, category: "Praktik" }
-                ]
-            },
-            {
-                text: "Menurutmu, kesuksesan di masa depan lebih ditentukan oleh...",
-                options: [
-                    { text: "Wawasan ilmu pengetahuan yang luas dan kemampuan berpikir kritis.", points: { sma: 2, smk: 0 }, category: "Sains" },
-                    { text: "Keahlian spesifik (skill) dan pengalaman kerja nyata.", points: { sma: 0, smk: 2 }, category: "Bisnis" }
-                ]
-            },
-            {
-                text: "Apa reaksimu terhadap teknologi atau perangkat lunak (software) baru?",
-                options: [
-                    { text: "Suka membaca review dan mengamati dampaknya terhadap masyarakat.", points: { sma: 1, smk: 0 }, category: "Sosial" },
-                    { text: "Gatal ingin segera menginstal, mencoba fiturnya, atau belajar cara membuatnya.", points: { sma: 0, smk: 2 }, category: "Teknik" }
-                ]
-            },
-            {
-                text: "Jika diberikan pilihan membaca buku, topik apa yang kamu pilih?",
-                options: [
-                    { text: "Buku fiksi, sejarah, sains, atau biografi tokoh.", points: { sma: 2, smk: 0 }, category: "Sosial" },
-                    { text: "Buku panduan (tutorial), majalah otomotif, desain, atau bisnis.", points: { sma: 0, smk: 2 }, category: "Praktik" }
-                ]
-            },
-            {
-                text: "Bagaimana pendapatmu tentang berwirausaha atau berjualan?",
-                options: [
-                    { text: "Tertarik secara teorinya, seperti mempelajari ekonomi makro/mikro.", points: { sma: 1, smk: 0 }, category: "Akademik" },
-                    { text: "Sangat tertarik untuk langsung praktek berjualan dan mengelola bisnis sendiri.", points: { sma: 0, smk: 2 }, category: "Bisnis" }
-                ]
-            },
-            {
-                text: "Jika disuruh membuat laporan kunjungan wisata/study tour, kamu lebih suka format apa?",
-                options: [
-                    { text: "Menulis makalah atau esai dengan penjelasan yang detail dan runut.", points: { sma: 2, smk: 0 }, category: "Sosial" },
-                    { text: "Membuat presentasi visual, video dokumenter, atau poster desain.", points: { sma: 0, smk: 2 }, category: "Praktik" }
-                ]
-            },
-            {
-                text: "Saat belajar bahasa asing (misal Bahasa Inggris), kamu lebih suka fokus pada:",
-                options: [
-                    { text: "Mempelajari tata bahasa (grammar) dan perbendaharaan kata (vocabulary) secara mendalam.", points: { sma: 2, smk: 0 }, category: "Akademik" },
-                    { text: "Langsung praktek berbicara (speaking) atau menggunakannya untuk main game/nonton film.", points: { sma: 0, smk: 2 }, category: "Praktik" }
-                ]
-            },
-            {
-                text: "Apa yang kamu rasakan saat harus duduk berjam-jam memperhatikan guru ceramah?",
-                options: [
-                    { text: "Tidak masalah, asalkan materinya menarik dan menambah ilmu.", points: { sma: 2, smk: 0 }, category: "Akademik" },
-                    { text: "Cepat bosan dan mengantuk, saya butuh bergerak atau melakukan sesuatu.", points: { sma: 0, smk: 2 }, category: "Praktik" }
-                ]
-            },
-            {
-                text: "Di waktu luang (akhir pekan), kegiatan mana yang lebih menggambarkan dirimu?",
-                options: [
-                    { text: "Membaca, menonton film cerita, menulis, atau sekadar rebahan mencari informasi.", points: { sma: 1, smk: 0 }, category: "Sosial" },
-                    { text: "Mengoprek barang, memasak resep baru, menggambar digital, atau edit video.", points: { sma: 0, smk: 2 }, category: "Teknik" }
-                ]
-            },
-            {
-                text: "Pekerjaan impianmu di masa depan lebih mirip dengan profesi seperti apa?",
-                options: [
-                    { text: "Dokter, Pengacara, Dosen, Peneliti, atau Ilmuwan.", points: { sma: 2, smk: 0 }, category: "Sains" },
-                    { text: "Programmer, Koki (Chef), Mekanik Handal, Desainer, atau Pengusaha.", points: { sma: 0, smk: 2 }, category: "Bisnis" }
-                ]
-            },
-            {
-                text: "Jika dihadapkan pada tugas seni budaya, kamu akan memilih:",
-                options: [
-                    { text: "Menganalisis sejarah seni dan makna filosofis dari sebuah karya.", points: { sma: 2, smk: 0 }, category: "Sosial" },
-                    { text: "Menciptakan karya seninya secara langsung (melukis, membuat kriya, menari).", points: { sma: 0, smk: 2 }, category: "Praktik" }
-                ]
-            },
-            {
-                text: "Pilih kalimat yang paling mendeskripsikan jalan pikiranmu:",
-                options: [
-                    { text: "'Saya ingin tahu BAGAIMANA dan MENGAPA dunia ini bekerja.'", points: { sma: 2, smk: 0 }, category: "Sains" },
-                    { text: "'Saya ingin MENCIPTAKAN sesuatu yang berguna untuk dunia ini.'", points: { sma: 0, smk: 2 }, category: "Teknik" }
-                ]
-            }
-        ];
+/* Kelompok mata pelajaran pilihan SMA */
+var SMA_REC = [
+ {t:"Sains & Teknologi", keys:["I","R"], d:"Fisika, Kimia, Biologi, Matematika Lanjut, Informatika — bekal kuliah teknik, kedokteran, MIPA, dan komputer."},
+ {t:"Sosial & Humaniora", keys:["S","E"], d:"Ekonomi, Geografi, Sosiologi, Sejarah — bekal kuliah hukum, psikologi, manajemen, dan ilmu sosial."},
+ {t:"Bahasa & Budaya", keys:["A","S"], d:"Bahasa & Sastra, Bahasa Asing, Antropologi — bekal kuliah sastra, komunikasi, dan pendidikan."},
+ {t:"Bisnis & Data", keys:["E","C"], d:"Ekonomi, Matematika, Informatika — bekal kuliah bisnis, akuntansi, statistika, dan data."}
+];
 
-        let currentQuestion = 0;
-        let scores = { sma: 0, smk: 0 };
-        let categoryTally = { "Akademik": 0, "Praktik": 0, "Sains": 0, "Teknik": 0, "Bisnis": 0, "Sosial": 0 };
-        let answers = new Array(questions.length).fill(null);
+var LIKERT = ["Sangat tidak sesuai","Tidak sesuai","Ragu-ragu","Sesuai","Sangat sesuai"];
+var PAGE_SIZE = 6;
 
-        function showDataForm() {
-            document.getElementById('dashboard').classList.add('hidden');
-            document.getElementById('data-form').classList.remove('hidden');
-        }
+var state = { nama:"", kelas:"", sekolah:"", kota:"", answers:new Array(ITEMS.length).fill(0), page:0 };
+var lastResult = null;
 
-        function startQuiz() {
-            // Validasi Input
-            const nama = document.getElementById('input-nama').value.trim();
-            const kelas = document.getElementById('input-kelas').value.trim();
-            const sekolah = document.getElementById('input-sekolah').value.trim();
-            const kota = document.getElementById('input-kota').value.trim();
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function show(id){
+  ["view-home","view-form","view-test","view-result"].forEach(function(v){ $(v).classList.toggle("hidden", v!==id); });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 
-            if(nama === "" || kelas === "" || sekolah === "" || kota === "") {
-                document.getElementById('form-error').classList.remove('hidden');
-                return;
-            }
+/* ---------- Navigasi ---------- */
+document.querySelectorAll("[data-goto-form]").forEach(function(el){
+  el.addEventListener("click",function(e){ e.preventDefault(); show("view-form"); $("in-nama").focus(); });
+});
+$("btn-form-back").addEventListener("click",function(){ show("view-home"); });
+$("btn-start").addEventListener("click",function(){
+  var nama=$("in-nama").value.trim(), kelas=$("in-kelas").value;
+  if(!nama || !kelas){ $("form-err").classList.remove("hidden"); return; }
+  $("form-err").classList.add("hidden");
+  state.nama=nama; state.kelas=kelas;
+  state.sekolah=$("in-sekolah").value.trim(); state.kota=$("in-kota").value.trim();
+  state.answers=new Array(ITEMS.length).fill(0); state.page=0;
+  show("view-test"); renderPage();
+});
 
-            // Simpan Data
-            userData.nama = nama;
-            userData.kelas = kelas;
-            userData.sekolah = sekolah;
-            userData.kota = kota;
+/* ---------- Tes ---------- */
+function pageCount(){ return Math.ceil(ITEMS.length/PAGE_SIZE); }
+function renderPage(){
+  var start=state.page*PAGE_SIZE, end=Math.min(start+PAGE_SIZE,ITEMS.length);
+  $("t-range").textContent=(start+1)+"–"+end+" dari "+ITEMS.length;
+  $("t-page").textContent="Halaman "+(state.page+1)+" dari "+pageCount();
+  var answered=state.answers.filter(function(a){return a>0;}).length;
+  $("t-bar").style.width=Math.round(answered/ITEMS.length*100)+"%";
+  $("t-count").textContent=answered+" dari "+ITEMS.length+" pernyataan sudah dijawab.";
+  $("t-err").classList.add("hidden");
+  var html="";
+  for(var i=start;i<end;i++){
+    html+='<div class="q"><p><span class="no">'+(i+1)+'.</span>'+esc(ITEMS[i].t)+'</p><div class="likert" role="group" aria-label="Pilihan jawaban pernyataan '+(i+1)+'">';
+    for(var v=1;v<=5;v++){
+      html+='<button type="button" data-q="'+i+'" data-v="'+v+'" class="'+(state.answers[i]===v?"sel":"")+'" aria-pressed="'+(state.answers[i]===v)+'" aria-label="Pernyataan '+(i+1)+': '+LIKERT[v-1]+' ('+v+')"><small>'+v+'</small>'+LIKERT[v-1]+'</button>';
+    }
+    html+="</div></div>";
+  }
+  $("t-list").innerHTML=html;
+  $("t-list").querySelectorAll("button[data-q]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      state.answers[+btn.dataset.q]=+btn.dataset.v;
+      renderPageKeepScroll();
+    });
+  });
+  $("btn-prev").disabled = state.page===0;
+  $("btn-next").textContent = state.page===pageCount()-1 ? "Lihat Hasil ✓" : "Lanjut →";
+}
+function renderPageKeepScroll(){
+  var y=window.scrollY; renderPage(); window.scrollTo(0,y);
+}
+$("btn-prev").addEventListener("click",function(){ if(state.page>0){ state.page--; renderPage(); } });
+$("btn-next").addEventListener("click",function(){
+  var start=state.page*PAGE_SIZE, end=Math.min(start+PAGE_SIZE,ITEMS.length);
+  for(var i=start;i<end;i++){
+    if(!state.answers[i]){ $("t-err").classList.remove("hidden"); return; }
+  }
+  if(state.page<pageCount()-1){ state.page++; renderPage(); }
+  else { showResult(); }
+});
 
-            document.getElementById('data-form').classList.add('hidden');
-            document.getElementById('assessment').classList.remove('hidden');
-            renderQuestion();
-        }
+/* ---------- Skoring ---------- */
+function dimScore(dim){
+  var sum=0,n=0;
+  ITEMS.forEach(function(it,i){ if(it.d===dim){ sum+=state.answers[i]; n++; } });
+  return Math.round((sum/n-1)/4*100);
+}
+function computeResult(){
+  var aka=dimScore("AKA"), vok=dimScore("VOK"), diff=vok-aka;
+  var verdict, vclass;
+  if(diff<=-25){ verdict="Sangat condong ke SMA"; vclass="sma"; }
+  else if(diff<=-10){ verdict="Condong ke SMA"; vclass="sma"; }
+  else if(diff<10){ verdict="Seimbang — fleksibel di kedua jalur"; vclass="bal"; }
+  else if(diff<25){ verdict="Condong ke SMK"; vclass="smk"; }
+  else { verdict="Sangat condong ke SMK"; vclass="smk"; }
 
-        function renderQuestion() {
-            const q = questions[currentQuestion];
-            document.getElementById('question-text').innerText = `${currentQuestion + 1}. ${q.text}`;
-            document.getElementById('question-indicator').innerText = `Pertanyaan ${currentQuestion + 1} dari ${questions.length}`;
-            
-            const progress = ((currentQuestion + 1) / questions.length) * 100;
-            document.getElementById('progress-bar').style.width = `${progress}%`;
+  /* Keyakinan hasil: jawaban netral + konsistensi pasangan berlawanan */
+  var neutral=0, orient=0;
+  ITEMS.forEach(function(it,i){
+    if(it.d==="AKA"||it.d==="VOK"){ orient++; if(state.answers[i]===3) neutral++; }
+  });
+  var inconsistent=0;
+  PAIRS.forEach(function(pr){
+    var sum=state.answers[pr[0]]+state.answers[pr[1]];
+    if(sum>=9 || sum<=3) inconsistent++;
+  });
+  var conf, confClass, confNote;
+  if(inconsistent>=2 || neutral>=7){
+    conf="Rendah"; confClass="low";
+    confNote="Banyak jawaban ragu-ragu atau saling bertentangan, jadi hasil ini belum stabil. Coba jawab ulang dengan lebih jujur pada dirimu, lalu diskusikan dengan guru BK.";
+  } else if(inconsistent===1 || neutral>=4){
+    conf="Sedang"; confClass="mid";
+    confNote="Hasil cukup terbaca, tetapi masih ada keraguan di beberapa pernyataan. Gunakan sebagai bahan diskusi, bukan keputusan final.";
+  } else {
+    conf="Tinggi"; confClass="";
+    confNote="Jawabanmu konsisten dan tegas, sehingga kecenderungan ini terbaca jelas.";
+  }
 
-            const optionsContainer = document.getElementById('options-container');
-            optionsContainer.innerHTML = '';
+  var ria={};
+  ["R","I","A","S","E","C"].forEach(function(k){ ria[k]=dimScore(k); });
+  var order=Object.keys(ria).sort(function(a,b){ return ria[b]-ria[a]; });
+  var code=order.slice(0,3).join("");
 
-            q.options.forEach((opt, index) => {
-                const btn = document.createElement('button');
-                btn.className = `w-full text-left p-4 rounded-xl border-2 transition-all duration-200 hover:bg-indigo-50 ${answers[currentQuestion] === index ? 'border-indigo-600 bg-indigo-50' : 'border-gray-200'}`;
-                btn.innerHTML = `<span class="font-medium text-gray-700">${opt.text}</span>`;
-                btn.onclick = () => selectOption(index, opt);
-                optionsContainer.appendChild(btn);
-            });
+  var smkRanked=SMK_REC.map(function(r){
+    return {t:r.t,d:r.d,match:Math.round(ria[r.p]*0.7+ria[r.s]*0.3)};
+  }).sort(function(a,b){return b.match-a.match;}).slice(0,4);
 
-            document.getElementById('btn-prev').classList.toggle('hidden', currentQuestion === 0);
-            
-            if(answers.filter(x => x !== null).length === questions.length) {
-                document.getElementById('btn-result').classList.remove('hidden');
-            } else {
-                document.getElementById('btn-result').classList.add('hidden');
-            }
-        }
+  var smaRanked=SMA_REC.map(function(r){
+    return {t:r.t,d:r.d,match:Math.round((ria[r.keys[0]]+ria[r.keys[1]])/2)};
+  }).sort(function(a,b){return b.match-a.match;});
 
-        function selectOption(index, optionData) {
-            answers[currentQuestion] = index;
-            renderQuestion(); 
+  /* Alasan personal: pernyataan orientasi yang paling disetujui */
+  function topReasons(dim){
+    return ITEMS.map(function(it,i){return {t:it.t,d:it.d,v:state.answers[i]};})
+      .filter(function(x){return x.d===dim && x.v>=4;})
+      .sort(function(a,b){return b.v-a.v;}).slice(0,3);
+  }
 
-            // Auto-next
-            setTimeout(() => {
-                if(currentQuestion < questions.length - 1) {
-                    currentQuestion++;
-                    renderQuestion();
-                } else if(currentQuestion === questions.length - 1) {
-                    document.getElementById('btn-result').classList.remove('hidden');
-                }
-            }, 300);
-        }
+  return {aka:aka,vok:vok,diff:diff,verdict:verdict,vclass:vclass,
+    conf:conf,confClass:confClass,confNote:confNote,ria:ria,order:order,code:code,
+    smk:smkRanked,sma:smaRanked,
+    reasonsAka:topReasons("AKA"),reasonsVok:topReasons("VOK")};
+}
 
-        function prevQuestion() {
-            if(currentQuestion > 0) {
-                currentQuestion--;
-                renderQuestion();
-            }
-        }
+function verdictText(r){
+  var nama=esc(state.nama);
+  if(r.vclass==="sma") return "Halo <b>"+nama+"</b>, jawabanmu menunjukkan kamu lebih nyaman belajar konsep secara mendalam dan ingin menjaga pilihan bidang tetap terbuka lebih lama. Jalur <b>SMA</b> — dengan mata pelajaran pilihan sesuai minatmu — tampaknya paling selaras dengan caramu belajar dan rencanamu. SMK tetap mungkin, terutama jika ada jurusan spesifik yang benar-benar kamu inginkan.";
+  if(r.vclass==="smk") return "Halo <b>"+nama+"</b>, jawabanmu menunjukkan kamu belajar paling baik lewat praktik dan ingin punya keterampilan nyata yang siap dipakai. Jalur <b>SMK</b> — dengan konsentrasi keahlian sesuai minatmu — tampaknya paling selaras. Ingat, lulusan SMK tetap bisa kuliah lewat SNBP/SNBT jika nanti ingin melanjutkan.";
+  return "Halo <b>"+nama+"</b>, kecenderunganmu <b>seimbang</b>: kamu punya sisi akademik dan sisi praktik yang sama-sama kuat. Artinya kamu bisa berkembang di SMA maupun SMK. Penentunya bukan tes ini, melainkan: adakah bidang spesifik yang sudah ingin kamu tekuni sekarang (→ SMK), atau kamu ingin menjelajah dulu sebelum spesialisasi (→ SMA)? Lihat rekomendasi jurusan di bawah, lalu diskusikan dengan orang tua dan guru BK.";
+}
 
-        function calculateScores() {
-            scores = { sma: 0, smk: 0 };
-            categoryTally = { "Akademik": 0, "Praktik": 0, "Sains": 0, "Teknik": 0, "Bisnis": 0, "Sosial": 0 };
-            
-            answers.forEach((ansIndex, qIndex) => {
-                if(ansIndex !== null) {
-                    const selectedOpt = questions[qIndex].options[ansIndex];
-                    scores.sma += selectedOpt.points.sma;
-                    scores.smk += selectedOpt.points.smk;
-                    categoryTally[selectedOpt.category] = (categoryTally[selectedOpt.category] || 0) + 1;
-                }
-            });
-        }
+/* ---------- Tampilan hasil ---------- */
+function recHtml(list){
+  return list.map(function(r){
+    return '<div class="rec"><span class="match">'+r.match+'%</span><b class="t">'+esc(r.t)+'</b><p>'+esc(r.d)+'</p></div>';
+  }).join("");
+}
+function reasonsHtml(list,empty){
+  if(!list.length) return "<p class='sub'>"+empty+"</p>";
+  return "<ul>"+list.map(function(x){return "<li>“"+esc(x.t)+"”</li>";}).join("")+"</ul>";
+}
+function showResult(){
+  var r=computeResult(); lastResult=r;
+  var today=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+  var identitas=esc(state.nama)+" • "+esc(state.kelas)
+    +(state.sekolah?" • "+esc(state.sekolah):"")
+    +(state.kota?" • "+esc(state.kota):"")+" • "+today;
 
-        function showResult() {
-            calculateScores();
-            
-            document.getElementById('main-header').classList.add('hidden'); 
-            document.getElementById('assessment').classList.add('hidden');
-            document.getElementById('result').classList.remove('hidden');
+  var riaRows=r.order.map(function(k){
+    return '<div class="row"><span>'+k+' — '+RIASEC[k].name+'</span>'
+      +'<span class="bar"><i data-w="'+r.ria[k]+'" style="background:'+RIASEC[k].color+'"></i></span>'
+      +'<span>'+r.ria[k]+'%</span></div>';
+  }).join("");
+  var topDesc=r.order.slice(0,3).map(function(k){
+    return "<li><b>"+k+" ("+RIASEC[k].name+")</b> — "+RIASEC[k].desc+"</li>";
+  }).join("");
 
-            // Cetak Data Diri ke DOM
-            document.getElementById('res-nama').innerText = userData.nama;
-            document.getElementById('res-kelas').innerText = userData.kelas;
-            document.getElementById('res-sekolah').innerText = userData.sekolah;
-            document.getElementById('res-kota').innerText = userData.kota;
+  var primarySma = r.vclass!=="smk", primarySmk = r.vclass!=="sma";
 
-            const totalScore = scores.sma + scores.smk;
-            const pctSMA = Math.round((scores.sma / totalScore) * 100);
-            const pctSMK = Math.round((scores.smk / totalScore) * 100);
+  $("view-result").innerHTML =
+    '<div class="result-hero">'
+    +'<p class="sub" style="margin:0">Laporan Hasil Asesmen Peminatan</p>'
+    +'<p style="font-weight:700;margin:4px 0 0">'+identitas+'</p>'
+    +'<div><span class="verdict '+r.vclass+'">'+r.verdict+'</span></div>'
+    +'<p><span class="conf '+r.confClass+'">Keyakinan hasil: '+r.conf+'</span></p>'
+    +'<p class="note" style="max-width:640px;margin:0 auto">'+r.confNote+'</p>'
+    +'<div class="meter">'
+    +'<div class="row"><span style="color:var(--sma)">Akademik (SMA)</span><span class="bar"><i class="sma" data-w="'+r.aka+'"></i></span><span>'+r.aka+'%</span></div>'
+    +'<div class="row"><span style="color:var(--smk)">Vokasional (SMK)</span><span class="bar"><i class="smk" data-w="'+r.vok+'"></i></span><span>'+r.vok+'%</span></div>'
+    +'<p class="note">Dua skor ini berdiri sendiri (tidak harus berjumlah 100%). Selisih keduanya menunjukkan arah kecenderunganmu.</p>'
+    +'</div></div>'
 
-            // Update Progress Bar Hasil
-            document.getElementById('bar-sma').style.width = `${pctSMA}%`;
-            document.getElementById('bar-smk').style.width = `${pctSMK}%`;
-            document.getElementById('score-sma').innerText = `SMA: ${pctSMA}%`;
-            document.getElementById('score-smk').innerText = `SMK: ${pctSMK}%`;
+    +'<p style="margin-top:14px">'+verdictText(r)+'</p>'
 
-            const decisionBox = document.getElementById('final-decision');
-            const analysisText = document.getElementById('analysis-text');
-            const recommendation = document.getElementById('major-recommendation');
+    +'<div class="grid2">'
+    +'<div class="card sma"><h3>Alasan yang mengarah ke SMA</h3>'
+    +reasonsHtml(r.reasonsAka,"Tidak ada pernyataan akademik yang kamu setujui dengan kuat.")
+    +'</div>'
+    +'<div class="card smk"><h3>Alasan yang mengarah ke SMK</h3>'
+    +reasonsHtml(r.reasonsVok,"Tidak ada pernyataan vokasional yang kamu setujui dengan kuat.")
+    +'</div></div>'
 
-            // LOGIKA DETEKSI KOTA & KAMPUS
-            const city = userData.kota.toLowerCase();
-            let region = "default";
-            
-            if(city.includes("surabaya") || city.includes("sidoarjo") || city.includes("gresik")) region = "surabaya";
-            else if(city.includes("malang") || city.includes("batu")) region = "malang";
-            else if(city.includes("jakarta") || city.includes("depok") || city.includes("tangerang") || city.includes("bekasi") || city.includes("bogor")) region = "jakarta";
-            else if(city.includes("bandung") || city.includes("cimahi")) region = "bandung";
-            else if(city.includes("yogyakarta") || city.includes("jogja") || city.includes("sleman") || city.includes("bantul")) region = "yogyakarta";
-            else if(city.includes("semarang") || city.includes("kendal")) region = "semarang";
-            else if(city.includes("medan") || city.includes("binjai")) region = "medan";
-            else if(city.includes("makassar") || city.includes("gowa")) region = "makassar";
-            else if(city.includes("bali") || city.includes("denpasar")) region = "bali";
-            else if(city.includes("padang")) region = "padang";
-            else if(city.includes("palembang")) region = "palembang";
+    +'<div class="card riasec" style="margin-top:16px"><h3>Profil minatmu (RIASEC)</h3>'
+    +'<p>Kode minat teratasmu: <span class="code3">'+r.code+'</span></p>'
+    +riaRows
+    +'<ul>'+topDesc+'</ul>'
+    +'<p class="note">Tipe minat tidak menentukan SMA/SMK secara langsung — keduanya ada di kedua jalur. Profil ini dipakai untuk memilih jurusan dan mata pelajaran yang cocok untukmu.</p>'
+    +'</div>'
 
-            const dbKampus = {
-                "surabaya": {
-                    sains: "Institut Teknologi Sepuluh Nopember (ITS), Universitas Airlangga (UNAIR), atau UPN Veteran Jatim",
-                    sosial: "Universitas Airlangga (UNAIR), Universitas Negeri Surabaya (UNESA), atau UIN Sunan Ampel",
-                    teknik: "Politeknik Elektronika Negeri Surabaya (PENS) atau Vokasi ITS",
-                    bisnis: "Fakultas Vokasi UNAIR atau Polinema PSDKU",
-                    pariwisata: "Vokasi UNESA atau Akademi Pariwisata Majapahit"
-                },
-                "malang": {
-                    sains: "Universitas Brawijaya (UB) atau Universitas Negeri Malang (UM)",
-                    sosial: "Universitas Brawijaya (UB), Universitas Negeri Malang (UM), atau UIN Malang",
-                    teknik: "Politeknik Negeri Malang (Polinema)",
-                    bisnis: "Polinema (Tata Niaga) atau Vokasi Universitas Brawijaya",
-                    pariwisata: "Vokasi Universitas Brawijaya atau Universitas Negeri Malang"
-                },
-                "jakarta": {
-                    sains: "Universitas Indonesia (UI) atau UIN Syarif Hidayatullah",
-                    sosial: "Universitas Indonesia (UI), Universitas Negeri Jakarta (UNJ), atau UPN Veteran Jakarta",
-                    teknik: "Politeknik Negeri Jakarta (PNJ) atau Politeknik Astra",
-                    bisnis: "Program Vokasi Universitas Indonesia (UI) atau PNJ",
-                    pariwisata: "Politeknik Sahid atau Sekolah Tinggi Pariwisata Trisakti"
-                },
-                "bandung": {
-                    sains: "Institut Teknologi Bandung (ITB), Universitas Padjadjaran (UNPAD), atau UPI",
-                    sosial: "Universitas Padjadjaran (UNPAD), Universitas Pendidikan Indonesia (UPI), atau UIN Bandung",
-                    teknik: "Politeknik Negeri Bandung (Polban) atau Politeknik Manufaktur (Polman)",
-                    bisnis: "Polban (Jurusan Tata Niaga) atau Vokasi Unpad",
-                    pariwisata: "Politeknik Pariwisata (Poltekpar) NHI Bandung"
-                },
-                "yogyakarta": {
-                    sains: "Universitas Gadjah Mada (UGM), Universitas Negeri Yogyakarta (UNY), atau UPN Veteran",
-                    sosial: "Universitas Gadjah Mada (UGM), Universitas Negeri Yogyakarta (UNY), atau UIN Sunan Kalijaga",
-                    teknik: "Sekolah Vokasi UGM atau Politeknik ATK Yogyakarta",
-                    bisnis: "Sekolah Vokasi UGM atau Vokasi UNY",
-                    pariwisata: "Politeknik Pariwisata (Poltekpar) AMPTA Yogyakarta"
-                },
-                "semarang": {
-                    sains: "Universitas Diponegoro (UNDIP) atau Universitas Negeri Semarang (UNNES)",
-                    sosial: "Universitas Diponegoro (UNDIP), Universitas Negeri Semarang (UNNES), atau UIN Walisongo",
-                    teknik: "Politeknik Negeri Semarang (Polines) atau Vokasi Undip",
-                    bisnis: "Politeknik Negeri Semarang (Polines) atau Vokasi Undip",
-                    pariwisata: "Politeknik Bumi Akpelni atau Vokasi Pariwisata Semarang"
-                },
-                "medan": {
-                    sains: "Universitas Sumatera Utara (USU) atau Universitas Negeri Medan (UNIMED)",
-                    sosial: "Universitas Sumatera Utara (USU), Universitas Negeri Medan (UNIMED), atau UIN Sumatera Utara",
-                    teknik: "Politeknik Negeri Medan (Polmed)",
-                    bisnis: "Politeknik Negeri Medan (Polmed) atau Vokasi USU",
-                    pariwisata: "Politeknik Pariwisata (Poltekpar) Medan"
-                },
-                "makassar": {
-                    sains: "Universitas Hasanuddin (UNHAS) atau Universitas Negeri Makassar (UNM)",
-                    sosial: "Universitas Hasanuddin (UNHAS), Universitas Negeri Makassar (UNM), atau UIN Alauddin",
-                    teknik: "Politeknik Negeri Ujung Pandang (PNUP)",
-                    bisnis: "Politeknik Negeri Ujung Pandang (PNUP)",
-                    pariwisata: "Politeknik Pariwisata (Poltekpar) Makassar"
-                },
-                "bali": {
-                    sains: "Universitas Udayana (UNUD) atau Universitas Pendidikan Ganesha (UNDIKSHA)",
-                    sosial: "Universitas Udayana (UNUD) atau Universitas Pendidikan Ganesha (UNDIKSHA)",
-                    teknik: "Politeknik Negeri Bali (PNB)",
-                    bisnis: "Politeknik Negeri Bali (PNB)",
-                    pariwisata: "Politeknik Pariwisata (Poltekpar) Bali"
-                },
-                "padang": {
-                    sains: "Universitas Andalas (UNAND) atau Universitas Negeri Padang (UNP)",
-                    sosial: "Universitas Andalas (UNAND), Universitas Negeri Padang (UNP), atau UIN Imam Bonjol",
-                    teknik: "Politeknik Negeri Padang (PNP)",
-                    bisnis: "Politeknik Negeri Padang (PNP)",
-                    pariwisata: "Universitas Negeri Padang (Vokasi Perhotelan)"
-                },
-                "palembang": {
-                    sains: "Universitas Sriwijaya (UNSRI)",
-                    sosial: "Universitas Sriwijaya (UNSRI) atau UIN Raden Fatah",
-                    teknik: "Politeknik Negeri Sriwijaya (Polsri)",
-                    bisnis: "Politeknik Negeri Sriwijaya (Polsri)",
-                    pariwisata: "Politeknik Pariwisata (Poltekpar) Palembang"
-                },
-                "default": {
-                    sains: "Universitas Negeri (PTN) terdekat di provinsimu",
-                    sosial: "Universitas Negeri (PTN) terdekat di provinsimu",
-                    teknik: "Politeknik Negeri terdekat di provinsimu atau Program Vokasi (D3/D4) Universitas Negeri setempat",
-                    bisnis: "Politeknik Negeri (Jurusan Tata Niaga) atau Program Vokasi (D3/D4) Universitas setempat",
-                    pariwisata: "Politeknik Pariwisata (Poltekpar) atau Akademi Pariwisata terdekat di provinsimu"
-                }
-            };
+    +'<div class="grid2">'
+    +'<div class="card smk"><h3>Rekomendasi jurusan SMK'+(primarySmk&&r.vclass==="smk"?" ★":"")+'</h3>'
+    +'<p class="sub">Konsentrasi keahlian yang paling cocok dengan profil minatmu:</p>'
+    +recHtml(r.smk)
+    +'<p class="note" style="margin-top:10px">Cek ketersediaan jurusan ini di SMK di kotamu — tidak semua sekolah membuka semua jurusan.</p></div>'
+    +'<div class="card sma"><h3>Rekomendasi mapel pilihan SMA'+(primarySma&&r.vclass==="sma"?" ★":"")+'</h3>'
+    +'<p class="sub">Kelompok mata pelajaran pilihan yang paling cocok jika kamu ke SMA:</p>'
+    +recHtml(r.sma.slice(0,3))
+    +'<p class="note" style="margin-top:10px">Mapel pilihan diambil di kelas XI–XII; kelas X masih belajar semua mata pelajaran dasar.</p></div>'
+    +'</div>'
 
-            // Logika Keputusan Akhir
-            if(pctSMA > pctSMK + 10) {
-                // Dominan SMA
-                decisionBox.innerHTML = '<span class="text-red-600">SEKOLAH MENENGAH ATAS (SMA)</span>';
-                decisionBox.className = "text-2xl md:text-4xl font-extrabold py-4 px-8 rounded-xl inline-block shadow-sm bg-red-100 border border-red-200 print:border-none print:shadow-none print:bg-white";
-                
-                let analisis = `Halo <b>${userData.nama}</b>, hasil analisis dari 20 kriteria menunjukkan bahwa kamu memiliki kecenderungan gaya belajar konseptual dan akademis. Kamu lebih nyaman mempelajari dasar teori, menganalisis masalah, dan memiliki ketahanan yang baik untuk belajar di ruang kelas konvensional. Pendekatan belajar ini sangat selaras dengan kurikulum SMA yang didesain untuk mempersiapkan siswanya melanjutkan pendidikan ke jenjang Universitas.`;
-                analysisText.innerHTML = analisis;
+    +'<div class="grid2">'
+    +'<div class="card"><h3>Faktor di luar tes yang wajib dicek</h3>'
+    +'<ul class="check">'
+    +'<li>Sekolah dan jurusan incaran tersedia dan terjangkau dari rumah?</li>'
+    +'<li>Biaya sekolah, seragam, praktik, dan transport sesuai kemampuan keluarga?</li>'
+    +'<li>Akreditasi, fasilitas lab/bengkel, dan mitra industri (untuk SMK) bagaimana?</li>'
+    +'<li>Syarat khusus jurusan: kesehatan, penglihatan warna, atau tes bakat?</li>'
+    +'<li>Orang tua mendukung? Sudah dibicarakan bersama?</li>'
+    +'<li>Jalur masuknya (zonasi/prestasi/afirmasi) dan jadwal PPDB/SPMB daerahmu?</li>'
+    +'</ul></div>'
+    +'<div class="card"><h3>Langkah berikutnya</h3>'
+    +'<ul>'
+    +'<li><b>Minggu ini:</b> tunjukkan laporan ini ke orang tua dan guru BK, minta pendapat mereka.</li>'
+    +'<li><b>2 minggu:</b> kunjungi (atau lihat profil online) 2–3 sekolah incaran, catat jurusan dan fasilitasnya.</li>'
+    +'<li><b>1 bulan:</b> coba kegiatan kecil sesuai minat teratasmu — kursus singkat, ekskul, atau proyek mandiri — untuk memastikan kamu benar-benar menikmatinya.</li>'
+    +'<li><b>Menjelang PPDB/SPMB:</b> siapkan berkas dan pilihan cadangan, jangan hanya satu sekolah.</li>'
+    +'</ul>'
+    +'<p class="note">Apa pun pilihanmu: anak SMK bisa kuliah, anak SMA bisa kerja dan wirausaha. Yang menentukan adalah kesungguhanmu menekuni bidang itu.</p>'
+    +'</div></div>'
 
-                const recSains = dbKampus[region].sains;
-                const recSosial = dbKampus[region].sosial;
+    +'<div class="actions">'
+    +'<button class="btn btn-main" id="btn-download">⬇ Unduh Laporan Hasil</button>'
+    +'<button class="btn btn-ghost" id="btn-copy">Salin Ringkasan (WA)</button>'
+    +'<button class="btn btn-ghost" id="btn-retry">Ulangi Tes</button>'
+    +'</div>'
+    +'<p class="note" style="text-align:center;margin-top:10px" id="copy-note"></p>';
 
-                if(categoryTally["Sains"] > categoryTally["Sosial"]) {
-                    recommendation.innerHTML = `Rekomendasi Pilihan di SMA:<br><ul class='list-disc list-inside mt-2'><li><b>Jurusan IPA (Ilmu Pengetahuan Alam):</b> Sangat cocok bagi kamu yang kuat di logika pasti, hitungan, biologi, fisika, dan kimia.</li><li class='mt-3 text-indigo-700'><b>🎓 Target Kampus PTN di sekitar ${userData.kota}:</b> Persiapkan dirimu sejak awal untuk berjuang masuk ke <b>${recSains}</b> (Bisa mengambil Program Studi Kedokteran, Teknik, Farmasi, atau MIPA).</li></ul>`;
-                } else {
-                    recommendation.innerHTML = `Rekomendasi Pilihan di SMA:<br><ul class='list-disc list-inside mt-2'><li><b>Jurusan IPS (Ilmu Pengetahuan Sosial) / Bahasa:</b> Sangat cocok bagi kamu yang suka interaksi sosial, sejarah, ekonomi, analisis fenomena masyarakat, dan komunikasi.</li><li class='mt-3 text-indigo-700'><b>🎓 Target Kampus PTN di sekitar ${userData.kota}:</b> Persiapkan dirimu sejak awal untuk berjuang masuk ke <b>${recSosial}</b> (Bisa mengambil Program Studi Hukum, Manajemen, Ilmu Komunikasi, atau Psikologi).</li></ul>`;
-                }
+  show("view-result");
+  /* animasi bar */
+  setTimeout(function(){
+    $("view-result").querySelectorAll("[data-w]").forEach(function(el){ el.style.width=el.dataset.w+"%"; });
+  },60);
 
-            } else if (pctSMK > pctSMA + 10) {
-                // Dominan SMK
-                decisionBox.innerHTML = '<span class="text-blue-600">SEKOLAH MENENGAH KEJURUAN (SMK)</span>';
-                decisionBox.className = "text-2xl md:text-4xl font-extrabold py-4 px-8 rounded-xl inline-block shadow-sm bg-blue-100 border border-blue-200 print:border-none print:shadow-none print:bg-white";
-                
-                let analisis = `Halo <b>${userData.nama}</b>, hasil analisis yang komprehensif menunjukkan bahwa kamu memiliki gaya belajar kinestetik/praktikal yang kuat. Kamu belajar lebih optimal melalui praktik langsung ("learning by doing") dan lebih menyukai hasil yang berwujud karya nyata daripada sekadar teori. Pola pikir ini sangat selaras dengan pendidikan Vokasi (SMK) yang akan membekalimu dengan keterampilan khusus (hard skill) agar siap terjun ke dunia kerja atau berwirausaha.`;
-                analysisText.innerHTML = analisis;
-                
-                const recTeknik = dbKampus[region].teknik;
-                const recBisnis = dbKampus[region].bisnis;
-                const recPariwisata = dbKampus[region].pariwisata;
+  $("btn-retry").addEventListener("click",function(){
+    state.answers=new Array(ITEMS.length).fill(0); state.page=0;
+    show("view-form");
+  });
+  $("btn-copy").addEventListener("click",copySummary);
+  $("btn-download").addEventListener("click",downloadReport);
+}
 
-                if(categoryTally["Teknik"] > categoryTally["Bisnis"]) {
-                    recommendation.innerHTML = `Rekomendasi Bidang Keahlian SMK di Indonesia:<br><ul class='list-disc list-inside mt-2'><li><b>Teknologi Informasi:</b> Rekayasa Perangkat Lunak (RPL), Teknik Komputer & Jaringan (TKJ), Multimedia/Desain Komunikasi Visual (DKV).</li><li><b>Teknologi dan Rekayasa:</b> Teknik Otomotif (TKR/TSM), Teknik Pemesinan, Teknik Kelistrikan, Teknik Konstruksi (Bangunan).</li><li class='mt-3 text-indigo-700'><b>🎓 Kampus Vokasi di sekitar ${userData.kota}:</b> Sangat disarankan melanjutkan ke <b>${recTeknik}</b> mengambil program studi Sarjana Terapan/D3 linier.</li></ul>`;
-                } else if(categoryTally["Bisnis"] > categoryTally["Praktik"]) {
-                    recommendation.innerHTML = `Rekomendasi Bidang Keahlian SMK di Indonesia:<br><ul class='list-disc list-inside mt-2'><li><b>Bisnis dan Manajemen:</b> Akuntansi dan Keuangan Lembaga (AKL), Otomatisasi Tata Kelola Perkantoran (OTKP), Bisnis Daring dan Pemasaran (BDP).</li><li class='mt-3 text-indigo-700'><b>🎓 Kampus Vokasi di sekitar ${userData.kota}:</b> Sangat disarankan melanjutkan ke <b>${recBisnis}</b> mengambil program studi Sarjana Terapan/D3 linier.</li></ul>`;
-                } else {
-                    recommendation.innerHTML = `Rekomendasi Bidang Keahlian SMK di Indonesia:<br><ul class='list-disc list-inside mt-2'><li><b>Pariwisata & Industri Kreatif:</b> Tata Boga (Kuliner), Tata Busana, Perhotelan, Tata Kecantikan.</li><li><b>Agribisnis & Agroteknologi:</b> Agribisnis Tanaman, Peternakan, Pertanian.</li><li class='mt-3 text-indigo-700'><b>🎓 Kampus Vokasi di sekitar ${userData.kota}:</b> Sangat disarankan melanjutkan ke <b>${recPariwisata}</b> mengambil program studi Sarjana Terapan/D3 linier.</li></ul>`;
-                }
-
-            } else {
-                // Seimbang (Bimbang)
-                decisionBox.innerHTML = '<span class="text-purple-600">SMA atau SMK (Seimbang)</span>';
-                decisionBox.className = "text-2xl md:text-4xl font-extrabold py-4 px-8 rounded-xl inline-block shadow-sm bg-purple-100 border border-purple-200 print:border-none print:shadow-none print:bg-white";
-                
-                analysisText.innerHTML = `Wah <b>${userData.nama}</b>, potensimu sangat fleksibel! Kamu memiliki keseimbangan antara kemampuan analitis teoretis (akademik) dan keinginan untuk melakukan praktik langsung. Kamu bisa beradaptasi dengan baik di SMA maupun SMK. Langkah selanjutnya adalah menanyakan pada dirimu sendiri: Apakah prioritas utamamu setelah lulus nanti adalah langsung mencari kerja/membuka usaha (pilih SMK), atau ingin fokus berjuang masuk ke Perguruan Tinggi favorit (pilih SMA)?`;
-                recommendation.innerText = "Saran Tambahan: Silakan diskusikan hasil ini dengan Orang Tua atau Guru Bimbingan Konseling (BK) di sekolahmu untuk mendapatkan pencerahan berdasarkan prospek karier di masa depan.";
-            }
-            
-            window.scrollTo(0,0);
-        }
-    </script>
+function summaryText(){
+  var r=lastResult;
+  var lines=[
+    "*Hasil Asesmen Peminatan SMA vs SMK*",
+    "Nama: "+state.nama+" ("+state.kelas+")",
+    (state.sekolah?"Sekolah: "+state.sekolah+"\n":"")+(state.kota?"Kota: "+state.kota:""),
+    "",
+    "Kecenderungan: *"+r.verdict+"*",
+    "Skor Akademik (SMA): "+r.aka+"% | Vokasional (SMK): "+r.vok+"%",
+    "Kode minat RIASEC: "+r.code+" ("+r.order.slice(0,3).map(function(k){return RIASEC[k].name;}).join(", ")+")",
+    "",
+    "Rekomendasi jurusan SMK:",
+    r.smk.map(function(x,i){return (i+1)+". "+x.t+" ("+x.match+"%)";}).join("\n"),
+    "",
+    "Rekomendasi mapel pilihan SMA:",
+    r.sma.slice(0,3).map(function(x,i){return (i+1)+". "+x.t+" ("+x.match+"%)";}).join("\n"),
+    "",
+    "Hasil ini bahan pertimbangan untuk didiskusikan dengan orang tua dan guru BK."
+  ];
+  return lines.filter(function(l){return l!=="";}).join("\n");
+}
+function copySummary(){
+  var text=summaryText();
+  function done(){ $("copy-note").textContent="Ringkasan tersalin — tinggal tempel di WhatsApp."; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){ fallbackCopy(text,done); });
+  } else fallbackCopy(text,done);
+}
+function fallbackCopy(text,done){
+  var ta=document.createElement("textarea");
+  ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); done(); }
+  catch(e){ $("copy-note").textContent="Gagal menyalin otomatis. Gunakan tombol Unduh Laporan."; }
+  document.body.removeChild(ta);
+}
+function downloadReport(){
+  var r=lastResult;
+  var today=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+  function list(arr){ return "<ol>"+arr.map(function(x){return "<li><b>"+esc(x.t)+"</b> ("+x.match+"%) — "+esc(x.d)+"</li>";}).join("")+"</ol>"; }
+  var html="<!doctype html><html lang='id'><head><meta charset='utf-8'>"
+    +"<title>Laporan Peminatan — "+esc(state.nama)+"</title>"
+    +"<style>body{font-family:Segoe UI,system-ui,Arial,sans-serif;max-width:760px;margin:32px auto;padding:0 20px;color:#16233a;line-height:1.6}"
+    +"h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:26px;border-bottom:2px solid #dbe2ee;padding-bottom:4px}"
+    +".verdict{font-size:1.35rem;font-weight:900}table{border-collapse:collapse}td{border:1px solid #dbe2ee;padding:7px 12px}"
+    +".note{color:#5a6a82;font-size:.9rem}</style></head><body>"
+    +"<h1>Laporan Hasil Asesmen Peminatan SMA vs SMK</h1>"
+    +"<table><tr><td>Nama</td><td>"+esc(state.nama)+"</td></tr>"
+    +"<tr><td>Kelas</td><td>"+esc(state.kelas)+"</td></tr>"
+    +(state.sekolah?"<tr><td>Sekolah asal</td><td>"+esc(state.sekolah)+"</td></tr>":"")
+    +(state.kota?"<tr><td>Kota/kabupaten</td><td>"+esc(state.kota)+"</td></tr>":"")
+    +"<tr><td>Tanggal</td><td>"+today+"</td></tr></table>"
+    +"<h2>Kecenderungan</h2><p class='verdict'>"+r.verdict+"</p>"
+    +"<p>Skor Akademik (SMA): <b>"+r.aka+"%</b> &nbsp;|&nbsp; Skor Vokasional (SMK): <b>"+r.vok+"%</b><br>"
+    +"Keyakinan hasil: <b>"+r.conf+"</b>. "+r.confNote+"</p>"
+    +"<p>"+verdictText(r)+"</p>"
+    +"<h2>Profil minat RIASEC — kode "+r.code+"</h2><ul>"
+    +r.order.map(function(k){return "<li><b>"+k+" ("+RIASEC[k].name+")</b>: "+r.ria[k]+"% — "+RIASEC[k].desc+"</li>";}).join("")
+    +"</ul>"
+    +"<h2>Rekomendasi jurusan SMK</h2>"+list(r.smk)
+    +"<h2>Rekomendasi mata pelajaran pilihan SMA</h2>"+list(r.sma.slice(0,3))
+    +"<h2>Catatan</h2><p class='note'>Laporan ini dihasilkan dari asesmen peminatan mandiri (36 pernyataan skala Likert + profil minat RIASEC). "
+    +"Hasilnya adalah bahan pertimbangan, bukan keputusan final. Diskusikan dengan orang tua dan guru BK, serta cek ketersediaan sekolah/jurusan, "
+    +"biaya, jarak, dan jadwal PPDB/SPMB di daerahmu. Lulusan SMK dapat melanjutkan kuliah (SNBP/SNBT/mandiri); lulusan SMA dapat bekerja dan berwirausaha.</p>"
+    +"<p class='note'>Dibuat dengan Aplikasi Asesmen Peminatan SMA vs SMK oleh @budhisant © 2026</p>"
+    +"</body></html>";
+  var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="hasil-peminatan-"+state.nama.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".html";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+}
+</script>
 </body>
 </html>
